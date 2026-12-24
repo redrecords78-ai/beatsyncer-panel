@@ -1,9 +1,9 @@
 {
- "version": "2026.12.24.2",
- "note": "Pose et aperçu réparés sur Windows : le panneau n'a plus besoin de Node.",
+ "version": "2026.12.24.3",
+ "note": "Aperçu plus petit, taille réglable avec la poignée. Pose réparée sur Windows.",
  "fichiers": {
   "host.jsx": "a5d3a3d0e9a60e9c43fc0dd8537d27431f321e416701bdaf72da1193b0198d6f",
-  "index.html": "7b09d427ec7ecc5f4a83f529ce8230c41650def4ecb88b1707f7aa7f7c535ed6",
+  "index.html": "62b8ed66c0e9ce5dd6317362aed23de557159ca421bf24e8e778ea2caaa0dae5",
   "transitions.js": "9db6863c3f45d18c5f04707f98df4a3c3ca4600ea0197636ed403282c5ef90ce",
   "apercu.js": "6fd02f777391be86a8975bf6d07b684e31784e15bf2235fd892c49bbb0d61549",
   "calque-modele.xml": "85f11ce14e897d5474af9f61a07e95e2739d3ff77c82202db86c54d0d7210f36"

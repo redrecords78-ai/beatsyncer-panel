@@ -56,7 +56,9 @@
   .cur { display:grid; grid-template-columns:62px 1fr 42px; align-items:center; gap:8px; height:25px; color:var(--texte); font-size:12.5px; } .cur input { width:100%; } .cur output { text-align:right; font-variant-numeric:tabular-nums; color:var(--doux); }
   .cur.off { opacity:.35; } .dosage .btn { width:100%; margin-top:8px; }
 
-  .ecran { display:block; position:relative; margin:0 auto 9px; height:min(23vh,215px); max-width:100%; aspect-ratio:16/9; border-radius:7px; overflow:hidden; background:#000; } .ecran canvas { width:100%; height:100%; display:block; }
+  .ecran { display:block; position:relative; margin:0 auto 9px; height:var(--ap,min(15vh,140px)); max-width:100%; aspect-ratio:16/9; border-radius:7px; overflow:hidden; background:#000; } .ecran canvas { width:100%; height:100%; display:block; }
+  .poignee { display:flex; align-items:center; justify-content:center; height:16px; margin:-6px 0 3px; cursor:ns-resize; touch-action:none; outline:none; } .poignee i { width:44px; height:4px; border-radius:2px; background:#6a6a6a; } .poignee:hover i, .poignee:focus-visible i, .poignee.tire i { background:#e5484d; }
+  .sans-apercu .ecran { display:none !important; }
   .ecran span { position:absolute; left:6px; bottom:6px; background:rgba(0,0,0,.65); color:#fff; font-size:11px; padding:2px 7px; border-radius:4px; }
 
   .cad button.limite { opacity:.55; } .cad { display:flex; flex-wrap:wrap; gap:3px; align-items:center; margin:3px 0; } .cad button { flex:1; padding:4px 2px; border-radius:5px; background:var(--champ); color:var(--doux); font-size:12px; white-space:nowrap; } .cad button.on { background:var(--texte); color:#141416; font-weight:600; }
@@ -105,6 +107,7 @@
     <div class="familles" id="fx-fam"></div>
     <div class="grille" id="fx-grille"></div>
     <div class="dosage">
+      <div class="poignee" id="fx-poignee" role="separator" aria-orientation="horizontal" aria-label="Taille de l'aperçu" tabindex="0" title="Glisser : taille de l'aperçu (tout en bas : caché). Double-clic : taille de base"><i></i></div>
       <button class="ecran" id="fx-ecran" onclick="fxVitesse()" title="Cliquer : vitesse réelle ou ralenti"><canvas id="fx-toile"></canvas><span id="fx-vit">Vitesse réelle</span></button>
       <h2><span id="fx-titre">Dosage</span><button class="lien" onclick="fxZero()">Remettre de base</button></h2>
       <div id="fx-cur"></div>
@@ -942,7 +945,7 @@ Réponds directement avec le script, sans introduction.`;
   document.addEventListener("mouseleave", () => { if (fxAp) { fxAp.survol = false; fxAp.reveil(); } });
   function fxMontre(id, R) { if (!fxAp) return; fxAp.reveil(); if (fxAp.id !== id) fxAp.debut(); fxAp.id = id; fxAp.R = R || fxR; fxAp.R.bpm = fxBpm(); fxAp.R.lum = null; }
   function fxVitesse() { if (!fxAp) return; fxAp.reveil(); fxAp.vitesse = fxAp.vitesse === 1 ? .25 : 1; fxAp.debut(); $("#fx-vit").textContent = fxAp.vitesse === 1 ? "Vitesse réelle" : "Ralenti"; }
-  function fxFormat(w, h, fps) { if (fps && Math.abs(fps - fxFps) > .01) { fxFps = fps; fxCurseurs(); } if (!fxAp || !(w && h)) return; fxAp.format(w, h, fxFps); $("#fx-ecran").style.aspectRatio = w + "/" + h; }
+  function fxFormat(w, h, fps) { if (fps && Math.abs(fps - fxFps) > .01) { fxFps = fps; fxCurseurs(); } if (!fxAp || !(w && h)) return; fxAp.format(w, h, fxFps); const e = $("#fx-ecran"), f = w + "/" + h; if (e.dataset.f !== f) { e.dataset.f = f; e.style.aspectRatio = f; fxRetaille(); } }
   // Remplace les images d'exemple par celles de la coupe visée.
   async function fxMesImages() {
     if (!fxAp) return; const dos = await RF.temp(), F = ["a", "b"].map(n => dos + "/red-apercu-" + n + ".png");
@@ -951,11 +954,27 @@ Réponds directement avec le script, sans introduction.`;
     const [a, b] = F.map(f => "data:image/png;base64," + RF.lit(f)); F.forEach(RF.efface);
     await fxAp.images([a, 1, 1, 1], [b, 1, 1, 1]); fxLum = fxAp.lum; fxAp.redessine();
   }
+  // Taille de l'aperçu : la poignée se glisse, le choix est gardé. Sous 45 px, l'aperçu se cache.
+  function fxTaille(h, garde) {
+    const d = $("#fx-poignee").parentNode, e = $("#fx-ecran"), g = $("#fx-grille"), voulu = h;
+    // Jamais étiré (largeur du panneau), et la liste garde au moins une rangée.
+    if (h !== null) h = h < 45 ? 0 : Math.round(Math.max(45, Math.min(h, (d.clientWidth - 24) * (fxAp ? fxAp.h / fxAp.w : .5625), innerHeight > 700 ? e.offsetHeight + g.clientHeight - 112 : innerHeight * .45)));
+    d.classList.toggle("sans-apercu", h === 0); if (h) d.style.setProperty("--ap", h + "px"); else d.style.removeProperty("--ap");
+    if (garde) { if (h === null) localStorage.removeItem("red-apercu"); else localStorage.setItem("red-apercu", voulu < 45 ? 0 : h); } if (fxAp) fxAp.reveil();
+  }
+  function fxRetaille() { const g = localStorage.getItem("red-apercu"); if (g !== null && !isNaN(g)) fxTaille(Number(g), false); }
+  { const p = $("#fx-poignee"), haut = () => $("#fx-ecran").offsetHeight; let y0 = null, h0 = 0, h = 0;
+    p.onpointerdown = e => { y0 = e.clientY; h0 = h = haut(); p.setPointerCapture(e.pointerId); p.classList.add("tire"); };
+    p.onpointermove = e => { if (y0 !== null && Math.abs(e.clientY - y0) > 2) fxTaille(h = h0 + y0 - e.clientY, true); };
+    p.onpointerup = p.onpointercancel = () => { y0 = null; p.classList.remove("tire"); };
+    p.ondblclick = () => fxTaille(null, true);
+    p.onkeydown = e => { const k = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0; if (k) { e.preventDefault(); fxTaille(Math.max(haut(), k > 0 ? 30 : 0) + k * 20, true); } };
+    fxRetaille(); addEventListener("resize", fxRetaille); }
   fxDessine(); fxCurseurs();
 
   // ─── MISE À JOUR PAR INTERNET ───────────────────────────────────────────────
   // Compare la version locale à celle en ligne. Rien n'est écrit sans un clic, ni si un seul fichier est incomplet ou différent de son empreinte.
-  const VERSION = "2026.12.24.2", MAJ_URL = "https://raw.githubusercontent.com/redrecords78-ai/beatsyncer-panel/main/";
+  const VERSION = "2026.12.24.3", MAJ_URL = "https://raw.githubusercontent.com/redrecords78-ai/beatsyncer-panel/main/";
   let maj = null;
   const majNum = v => String(v).split(".").map(x => x.padStart(4, "0")).join("");
   async function majVerifie() {
