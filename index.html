@@ -801,9 +801,9 @@ Réponds directement avec le script, sans introduction.`;
 
   // ─── TRANSITIONS RED ────────────────────────────────────────────────────────
   // [réglage, nom, min, max, unité, visible pour, pas]
-  const estT = t => !!(t && t.theme), libreT = t => estT(t) && !(fxR.tdur > 0 && fxBpm()), base = t => !estT(t);
+  const estT = t => !!(t && t.theme), libreT = t => estT(t) && !(fxR.tdur > 0 && fxBpm()), nivT = t => estT(t) && t.theme !== "INV", base = t => !estT(t);
   const FX_CUR = [["intensite", "Intensité", 0, 200], ["shake", "Shake", 0, 200, " %", base], ["flou", "Flou", 0, 200, " %", base], ["gelee", "Gelée", 0, 200, " %", base], ["duree", "Durée", 50, 200, " %", t => base(t) && !(t && t.pulse)],
-    ["contraste", "Contraste", 0, 200, " %", estT], ["clarte", "Clarté", 0, 200, " %", estT], ["tim", "Longueur", 2, 150, " im.", libreT, 1], ["tint", "Rythme", 2, 30, " im.", t => estT(t) && fxR.tcad < 0, 1],
+    ["contraste", "Contraste", 0, 200, " %", nivT], ["clarte", "Clarté", 0, 200, " %", nivT], ["tim", "Longueur", 2, 150, " im.", libreT, 1], ["tint", "Rythme", 2, 30, " im.", t => estT(t) && fxR.tcad < 0, 1],
     ["noir", "Noir", 1, 12, " im.", t => t && t.noir, 1], ["coups", "Coups", 1, 16, "", t => t && t.pulse, 1], ["pim", "Écart", 4, 50, " im.", t => t && t.pulse && fxR.coups > 1 && !(fxR.pcad && fxBpm()), 1],
     ["intervalle", "Intervalle", 2, 8, " im.", t => t && t.strobe, 1], ["eclats", "Éclats", 2, 24, "", t => t && t.strobe, 1]];
   const lis = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
@@ -824,7 +824,7 @@ Réponds directement avec le script, sans introduction.`;
     $("#fx-fam").innerHTML = fams.map(f => `<button class="${f === fxFam ? "on" : ""}" data-f="${f}">${f}</button>`).join("");
     $$("#fx-fam button").forEach(b => b.onclick = () => { fxFam = b.dataset.f; fxDessine(); });
     const ids = Object.keys(RT.T).filter(i => fxFam === "Toutes" || (fxFam === "Favoris" ? fxFav[i] : RT.T[i].fam === fxFam));
-    $("#fx-grille").innerHTML = ids.map(i => `<div class="tr${i === fxId ? " on" : ""}" data-i="${i}"><button class="pose" title="Clic : choisir et régler. Double-clic : poser sur la coupe"><span class="vue" style="background-image:url(vignettes/${i}.jpg);--p:${RT.T[i].sl || RT.T[i].spin ? 5 : 8}"></span><span class="nom">${RT.T[i].nom}</span></button><button class="etoile${fxFav[i] ? " on" : ""}" aria-label="Favori" title="Garder en favori avec son dosage"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg></button></div>`).join("")
+    $("#fx-grille").innerHTML = ids.map(i => `<div class="tr${i === fxId ? " on" : ""}" data-i="${i}"><button class="pose" title="Clic : choisir et régler. Double-clic : poser sur la coupe"><span class="vue" style="background-image:url(${fxVig[i] || "vignettes/" + i + ".jpg"});--p:${RT.T[i].sl || RT.T[i].spin ? 5 : 8}"></span><span class="nom">${RT.T[i].nom}</span></button><button class="etoile${fxFav[i] ? " on" : ""}" aria-label="Favori" title="Garder en favori avec son dosage"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg></button></div>`).join("")
       || '<div class="vide">Aucun favori. Clique sur l\'étoile d\'une transition pour la garder ici avec son dosage.</div>';
     $$("#fx-grille .tr").forEach(d => {
       const i = d.dataset.i;
@@ -842,6 +842,15 @@ Réponds directement avec le script, sans introduction.`;
     $$("#fx-grille .tr").forEach(x => x.classList.toggle("on", x === d)); fxCurseurs(); fxMontre(i);
     bsStatus(RT.T[i].nom + " : règle-la, puis double-clique dessus pour la poser.", false);
     clearTimeout(fxVue); fxVue = setTimeout(async () => { if (fxOccupe) return; fxOccupe = true; try { await fxMesImages(); } catch (e) {} fxOccupe = false; if (fxSuite) { const s = fxSuite; fxSuite = null; s(); } }, 450);
+  }
+  // Vignette absente (transition ajoutée par une mise à jour) : le panneau la dessine lui-même avec les images d'exemple.
+  const fxVig = {};
+  async function fxVignettes() {
+    const manque = []; for (const i of Object.keys(RT.T)) if (!fxVig[i]) await new Promise(ok => { const m = new Image(); m.onload = ok; m.onerror = () => { manque.push(i); ok(); }; m.src = "vignettes/" + i + ".jpg"; });
+    if (!manque.length) return; const c = document.createElement("canvas"), g = document.createElement("canvas"); c.width = 384; c.height = 216; g.width = 4608; g.height = 108;
+    const ap = RTApercu(c); if (!ap) return; await ap.images(["vignettes/apercu-a.jpg", 5, 2, 10], ["vignettes/apercu-b.jpg", 5, 5, 25]);
+    for (const i of manque) { ap.id = i; ap.R = Object.assign({}, RT.REG, { tim: 14, tint: 7, coups: 2, pcad: 0, pim: 9 }); for (let k = 0; k < 24; k++) { ap.dessine(k - 6); g.getContext("2d").drawImage(c, k * 192, 0, 192, 108); } fxVig[i] = g.toDataURL("image/jpeg", .8); }
+    ap.mort = true; ap.perdu = null; ap.ferme(); fxDessine();
   }
   function fxTitre() { $("#fx-titre").textContent = fxId ? (fxSel ? "Calque : " : "Prochaine pose : ") + RT.T[fxId].nom : "Dosage"; }
   // Un calque RED sélectionné sur la timeline : le panneau reprend SES réglages, et les curseurs modifient celui-là.
@@ -980,11 +989,11 @@ Réponds directement avec le script, sans introduction.`;
     p.ondblclick = () => fxTaille(null, true);
     p.onkeydown = e => { const k = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0; if (k) { e.preventDefault(); fxTaille(Math.max(haut(), k > 0 ? 30 : 0) + k * 20, true); } };
     fxRetaille(); addEventListener("resize", fxRetaille); }
-  fxDessine(); fxCurseurs();
+  fxDessine(); fxCurseurs(); setTimeout(() => fxVignettes().catch(() => {}), 600);
 
   // ─── MISE À JOUR PAR INTERNET ───────────────────────────────────────────────
   // Compare la version locale à celle en ligne. Rien n'est écrit sans un clic, ni si un seul fichier est incomplet ou différent de son empreinte.
-  const VERSION = "2026.12.24.4", MAJ_URL = "https://raw.githubusercontent.com/redrecords78-ai/beatsyncer-panel/main/";
+  const VERSION = "2026.12.24.5", MAJ_URL = "https://raw.githubusercontent.com/redrecords78-ai/beatsyncer-panel/main/";
   let maj = null;
   const majNum = v => String(v).split(".").map(x => x.padStart(4, "0")).join("");
   async function majVerifie() {

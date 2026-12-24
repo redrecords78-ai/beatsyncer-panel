@@ -1,14 +1,14 @@
 // transitions.js — Transitions RED : courbes et dosage (aucune IA, tout est calculé ici)
 // u = temps en "images à 25 i/s" depuis la coupe (négatif = plan sortant)
 var RT = (function () {
-  var N = {tw:0,rv:0,d:0,lo:0,hi:1,out:1,cw:[1,1,1],cn:[0,0,0],A:1,sx:1,sy:1,r:0,tx:0,ty:0,w:0,ph:0,k:0,dir:0,da:90,b:0,g:1,ob:216};
+  var N = {iv:0,tw:0,rv:0,d:0,lo:0,hi:1,out:1,cw:[1,1,1],cn:[0,0,0],A:1,sx:1,sy:1,r:0,tx:0,ty:0,w:0,ph:0,k:0,dir:0,da:90,b:0,g:1,ob:216};
   var GAIN = {
     S:[34,4.578,2.82,1.989,1.599,1.282,1.108,1.038,1], G:[34,4.095,2.701,1.95,1.569,1.281,1.121,1.025,1],
     E:[34,5.488,3.458,2.374,1.83,1.456,1.216,1.073,1], D:[9,5.6,4.1,3.1,2.45,2,1.68,1.44,1.27,1.15,1.07,1], R:[26,3,1.5,1.1,1],
     Z:[9,3,2.3,1.8,1.45,1.22,1.08,1], C:[9,3.2,2.2,1.6,1.3,1.1,1], V:[2.6,1.7,1.35,1.15,1.05,1], P:[1.7,1.35,1.15,1.05,1], N:[8,2.2,1.5,1.2,1.05,1]
   };
   // tb = tourbillon, spin = sens de rotation, rvb = décalage des couleurs, noir = images noires avant la coupe, coul = flash teinté,
-  // pulse = petits coups de zoom, theme = image noir et blanc (NB), noir et couleur (NR) ou les deux en alternance (ALT)
+  // pulse = petits coups de zoom, theme = image noir et blanc (NB), noir et couleur (NR), les deux en alternance (ALT) ou couleurs inversées (INV)
   // gain = courbe de flash, sh = secousse, gel = gelée, z = zoom (-1 arrière, 1 avant), punch, sl = slide [x,y], bl = flou
   var T = {
     flash_secousse:{nom:'Flash Secousse',fam:'Flash',base:1,gain:'S',sh:1,bl:32},
@@ -42,7 +42,8 @@ var RT = (function () {
     pulse:{nom:'Pulse',fam:'Impact',pulse:1,sh:0,bl:8},
     theme_nb:{nom:'Noir et Blanc',fam:'Thème',theme:'NB',sh:0},
     theme_nr:{nom:'Noir et Couleur',fam:'Thème',theme:'NR',sh:0},
-    theme_nbr:{nom:'N&B + Couleur',fam:'Thème',theme:'ALT',sh:0}
+    theme_nbr:{nom:'N&B + Couleur',fam:'Thème',theme:'ALT',sh:0},
+    theme_inv:{nom:'Inversion',fam:'Thème',theme:'INV',sh:0}
   };
   var REG = {intensite:100,shake:100,flou:100,gelee:100,duree:100,intervalle:2,eclats:4,cadence:0,
     noir:3,couleur:0,coups:1,pcad:1,pim:14,tdur:2,tim:28,tcad:0,tint:4,contraste:100,clarte:100};
@@ -88,7 +89,8 @@ var RT = (function () {
         else { mode=t.theme==='NB'?1:2; cp=E(-d/2.4); if(R.tcad!==0&&d0>=Math.max(1,Math.floor(iv/2+.001))) mode=0; }
         if(mode&&d0===0&&d<1) p.g=Math.pow(1.6,I); }
       p.sx=p.sy=1+.13*I*cp;
-      if(mode){ var L=R.lum||[.30,.65],m=(L[0]+L[1])/2-(R.clarte-100)*.0025,h=(L[1]-L[0])*.42*Math.pow(2,(100-R.contraste)/50);
+      if(mode&&t.theme==='INV') p.iv=1;
+      else if(mode){ var L=R.lum||[.30,.65],m=(L[0]+L[1])/2-(R.clarte-100)*.0025,h=(L[1]-L[0])*.42*Math.pow(2,(100-R.contraste)/50);
         p.d=1; p.lo=Math.max(0,Math.min(.95,m-h)); p.hi=Math.min(1,Math.max(p.lo+.03,m+h)); if(mode===2) p.cw=COUL[R.couleur||0][1]; }
       return p;
     }
@@ -155,9 +157,10 @@ var RT = (function () {
     if(t.rvb) E.push({n:'rvb',fixe:[[3,0]],anim:[[2,function(p){return p.rv/c.w*200;}]]});
     if(t.sl) E.push({n:'dir',fixe:[[0,t.sl[0]?90:0]],anim:[[1,function(p){return p.dir;}]]});
     if(t.bl&&R.flou>0) E.push({n:'flou',fixe:[[2,'oui']],anim:[[0,function(p){return p.b;}]]});
-    if(t.theme||t.coul) E.push({n:'teinte',fixe:[],anim:[[2,function(p){return 100*p.d;}]]});
+    if(t.theme==='INV') E.push({n:'inversion',fixe:[[0,0]],anim:[[1,function(p){return 100*(1-p.iv);}]]});
+    else if(t.theme||t.coul) E.push({n:'teinte',fixe:[],anim:[[2,function(p){return 100*p.d;}]]});
     if(t.theme||t.gain||t.strobe||t.sl){ var L=[[1,function(p){return Math.min(255,255*(p.lo+(p.hi-p.lo)/Math.pow(p.g,1/2.2)));}]];
-      if(t.theme) L.push([0,function(p){return 255*p.lo;}]);
+      if(t.theme&&t.theme!=='INV') L.push([0,function(p){return 255*p.lo;}]);
       if(t.noir) L.push([3,function(p){return 255*p.out;}]);
       if(t.theme==='NR'||t.theme==='ALT'||t.coul) [0,1,2].forEach(function(k){ L.push([8+5*k,function(p){return 255*p.cw[k];}]); if(t.coul) L.push([7+5*k,function(p){return 255*p.cn[k];}]); });
       if(t.strobe) L.push([3,function(p){return p.g<1?255*Math.pow(p.g,1/2.2):255;}]); E.push({n:'niveaux',fixe:[],anim:L}); }
@@ -175,7 +178,7 @@ var RT = (function () {
     function pt(f,u){F.push(f);V.push(val(t,u,R,vue,c.un));}
     for(i=-av;i<0;i++) pt(i,i*pas);
     if(av){ var bo=bord(t); pt(-bo,-bo*pas); pt(-bo+.01,0); }
-    for(i=0;i<=ap;i++){ pt(i,i*pas); if((t.strobe||t.theme||t.pulse)&&i<ap) { if(t.strobe){F.push(i+.49);V.push(V[V.length-1]);} else { var v0=V[V.length-1],v1=val(t,(i+1)*pas,R,vue,c.un); if(v1.sx>v0.sx+.004||v1.d!==v0.d||v1.cw!==v0.cw){F.push(i+.98);V.push(v0);} } } }
+    for(i=0;i<=ap;i++){ pt(i,i*pas); if((t.strobe||t.theme||t.pulse)&&i<ap) { if(t.strobe){F.push(i+.49);V.push(V[V.length-1]);} else { var v0=V[V.length-1],v1=val(t,(i+1)*pas,R,vue,c.un); if(v1.sx>v0.sx+.004||v1.d!==v0.d||v1.iv!==v0.iv||v1.cw!==v0.cw){F.push(i+.98);V.push(v0);} } } }
     if(ap*pas<16||i>0){ var z=V[V.length-1]; }
     var E=plan(id,R,c);
     var S=E.map(function(e){ return {n:e.n,fixe:e.fixe,anim:e.anim.map(function(a){
@@ -192,7 +195,7 @@ var RT = (function () {
     var o=[],k; if(de) o.push('d'+de);
     for(k in CODE) if(typeof R[k]==='number'&&R[k]!==REG[k]) o.push(CODE[k]+R[k]);
     if(R.bpm>0) o.push('b'+R.bpm);
-    if(T[id].theme&&R.lum) o.push('l'+Math.round(R.lum[0]*1000)+','+Math.round(R.lum[1]*1000));
+    if(T[id].theme&&T[id].theme!=='INV'&&R.lum) o.push('l'+Math.round(R.lum[0]*1000)+','+Math.round(R.lum[1]*1000));
     return 'RED · '+T[id].nom+(o.length?'   ['+o.join(' ')+']':'');
   }
   function denomme(nom){

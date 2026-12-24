@@ -1,11 +1,11 @@
 {
- "version": "2026.12.24.4",
- "note": "Double-clic pour poser, le calque passe au-dessus de tout ce qu'il croise, bouton Ralenti à part.",
+ "version": "2026.12.24.5",
+ "note": "Nouvelle transition Inversion (couleurs inversées), avec durée et strobe sur le BPM.",
  "fichiers": {
-  "host.jsx": "43feeda7c18d36fb1935eb7b4e81d54258dd9d227e592f5b52a3eb4628e2188a",
-  "index.html": "4e03c7811f8b547bda43ef2fdc7dea364cfd5d61deff2cc560039b85185286d8",
-  "transitions.js": "994309574a21461f0345cf1b14330fdc95c82f9ca3e203e3d8eaddf1df23a20b",
-  "apercu.js": "6fd02f777391be86a8975bf6d07b684e31784e15bf2235fd892c49bbb0d61549",
+  "host.jsx": "8d9c8a433f13b71dd24eec14ad03866b4d8fa334202e93fa54108b9cd2e3851c",
+  "index.html": "8865369182c34790549582317bb47eaf38dd680da9d73789122e5a978602875c",
+  "transitions.js": "be3c8108aaddf1f1886355c0397e2b0ef2faa8bc82054b8ebb28ace170eb5310",
+  "apercu.js": "d36eff9fa5771988eaf3b018d74f3ec84cd0a5e589057e9a354029b365ff5f30",
   "calque-modele.xml": "85f11ce14e897d5474af9f61a07e95e2739d3ff77c82202db86c54d0d7210f36"
  }
 }
