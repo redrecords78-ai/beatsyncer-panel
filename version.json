@@ -1,9 +1,9 @@
 {
- "version": "2026.12.24.5",
- "note": "Nouvelle transition Inversion (couleurs inversées), avec durée et strobe sur le BPM.",
+ "version": "2026.12.24.6",
+ "note": "Le calque se pose sur la première piste libre au-dessus de la coupe.",
  "fichiers": {
-  "host.jsx": "8d9c8a433f13b71dd24eec14ad03866b4d8fa334202e93fa54108b9cd2e3851c",
-  "index.html": "8865369182c34790549582317bb47eaf38dd680da9d73789122e5a978602875c",
+  "host.jsx": "bda9129e270eeac01e19f6c3d6595bd4abfe2f672fa92bbd132f2123b2e67f78",
+  "index.html": "4ccdcd7260615314b93c65167d42f0edf6743107ba74388aa8f6a724257e5e2d",
   "transitions.js": "be3c8108aaddf1f1886355c0397e2b0ef2faa8bc82054b8ebb28ace170eb5310",
   "apercu.js": "d36eff9fa5771988eaf3b018d74f3ec84cd0a5e589057e9a354029b365ff5f30",
   "calque-modele.xml": "85f11ce14e897d5474af9f61a07e95e2739d3ff77c82202db86c54d0d7210f36"

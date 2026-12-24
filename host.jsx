@@ -1288,12 +1288,11 @@ function rtPose(D) {
         if (D.ancien && seq.videoTracks.numTracks > D.ancien.piste) { var va = seq.videoTracks[D.ancien.piste].clips; for (i = 0; i < va.numItems; i++) if (String(va[i].start.ticks) === String(D.ancien.start) && rtEstRed(va[i])) vieux = va[i]; }
         if (vieux) vieux.remove(false, false); else rtEnleve(D.cible, true);
         var t0 = cible + D.de * im, t1 = cible + D.a * im, piste = -1;
-        // Au-dessus de tout ce qu'il croise (plans, images, titres, autres calques), entier. Un calque qu'on règle garde sa piste si elle est libre.
+        // Première piste libre au-dessus de la coupe, sur toute la longueur du calque (jamais raccourci). Un calque qu'on règle garde sa piste si elle est libre.
         function prise(t) { var C = seq.videoTracks[t].clips; for (var z = 0; z < C.numItems; z++) if (Number(C[z].start.ticks) < t1 - im / 2 && Number(C[z].end.ticks) > t0 + im / 2) return true; return false; }
         function ouverte(t) { var v = seq.videoTracks[t]; return !v.isLocked() && !v.isMuted(); }
-        var haut = D.piste; for (var t = D.piste + 1; t < seq.videoTracks.numTracks; t++) if (prise(t)) haut = t;
         if (vieux && D.ancien.piste > D.piste && D.ancien.piste < seq.videoTracks.numTracks && ouverte(D.ancien.piste) && !prise(D.ancien.piste)) piste = D.ancien.piste;
-        for (t = haut + 1; t < seq.videoTracks.numTracks && piste < 0; t++) if (ouverte(t)) piste = t;
+        for (var t = D.piste + 1; t < seq.videoTracks.numTracks && piste < 0; t++) if (ouverte(t) && !prise(t)) piste = t;
         if (piste < 0) {
             var nb = seq.videoTracks.numTracks; qe.project.getActiveSequence().addTracks(1, nb, 0);
             if (seq.videoTracks.numTracks <= nb) return "ERR:Ajoute une piste vidéo libre au-dessus."; piste = nb;
