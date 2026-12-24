@@ -57,9 +57,9 @@
   .cur.off { opacity:.35; } .dosage .btn { width:100%; margin-top:8px; }
 
   .ecran { display:block; position:relative; margin:0 auto 9px; height:var(--ap,min(15vh,140px)); max-width:100%; aspect-ratio:16/9; border-radius:7px; overflow:hidden; background:#000; } .ecran canvas { width:100%; height:100%; display:block; }
-  .poignee { display:flex; align-items:center; justify-content:center; height:16px; margin:-6px 0 3px; cursor:ns-resize; touch-action:none; outline:none; } .poignee i { width:44px; height:4px; border-radius:2px; background:#6a6a6a; } .poignee:hover i, .poignee:focus-visible i, .poignee.tire i { background:#e5484d; }
+  .barre { position:relative; } .lent { position:absolute; right:0; top:-2px; font:inherit; font-size:11px; line-height:1; padding:4px 8px; border-radius:10px; border:1px solid var(--trait); background:none; color:#b5b5b5; cursor:pointer; } .lent:hover { color:#fff; } .lent.on { background:#e5484d; border-color:#e5484d; color:#fff; } .sans-apercu .lent { display:none; }
+  .poignee { display:flex; align-items:center; justify-content:center; height:18px; margin:-3px 0 6px; cursor:ns-resize; touch-action:none; outline:none; } .poignee i { width:44px; height:4px; border-radius:2px; background:#6a6a6a; } .poignee:hover i, .poignee:focus-visible i, .poignee.tire i { background:#e5484d; }
   .sans-apercu .ecran { display:none !important; }
-  .ecran span { position:absolute; left:6px; bottom:6px; background:rgba(0,0,0,.65); color:#fff; font-size:11px; padding:2px 7px; border-radius:4px; }
 
   .cad button.limite { opacity:.55; } .cad { display:flex; flex-wrap:wrap; gap:3px; align-items:center; margin:3px 0; } .cad button { flex:1; padding:4px 2px; border-radius:5px; background:var(--champ); color:var(--doux); font-size:12px; white-space:nowrap; } .cad button.on { background:var(--texte); color:#141416; font-weight:600; }
   .cad label { display:flex; align-items:center; gap:5px; margin-left:5px; } .cad label input[type=text] { width:50px; margin:0; padding:3px 6px; font-size:12.5px; } .cad > b { font-weight:500; font-size:12px; color:var(--doux); width:44px; } .cad .teinte { height:20px; border:2px solid transparent; } .cad .teinte.on { border-color:#fff; }
@@ -107,8 +107,8 @@
     <div class="familles" id="fx-fam"></div>
     <div class="grille" id="fx-grille"></div>
     <div class="dosage">
-      <div class="poignee" id="fx-poignee" role="separator" aria-orientation="horizontal" aria-label="Taille de l'aperçu" tabindex="0" title="Glisser : taille de l'aperçu (tout en bas : caché). Double-clic : taille de base"><i></i></div>
-      <button class="ecran" id="fx-ecran" onclick="fxVitesse()" title="Cliquer : vitesse réelle ou ralenti"><canvas id="fx-toile"></canvas><span id="fx-vit">Vitesse réelle</span></button>
+      <div class="barre"><div class="poignee" id="fx-poignee" role="separator" aria-orientation="horizontal" aria-label="Taille de l'aperçu" tabindex="0" title="Glisser : taille de l'aperçu (tout en bas : caché). Double-clic : taille de base"><i></i></div><button class="lent" id="fx-lent" onclick="fxVitesse()" aria-pressed="false" title="Aperçu au ralenti (4 fois plus lent)">Ralenti</button></div>
+      <div class="ecran" id="fx-ecran"><canvas id="fx-toile"></canvas></div>
       <h2><span id="fx-titre">Dosage</span><button class="lien" onclick="fxZero()">Remettre de base</button></h2>
       <div id="fx-cur"></div>
       <div id="fx-cads"></div>
@@ -824,21 +824,31 @@ Réponds directement avec le script, sans introduction.`;
     $("#fx-fam").innerHTML = fams.map(f => `<button class="${f === fxFam ? "on" : ""}" data-f="${f}">${f}</button>`).join("");
     $$("#fx-fam button").forEach(b => b.onclick = () => { fxFam = b.dataset.f; fxDessine(); });
     const ids = Object.keys(RT.T).filter(i => fxFam === "Toutes" || (fxFam === "Favoris" ? fxFav[i] : RT.T[i].fam === fxFam));
-    $("#fx-grille").innerHTML = ids.map(i => `<div class="tr${i === fxId ? " on" : ""}" data-i="${i}"><button class="pose"><span class="vue" style="background-image:url(vignettes/${i}.jpg);--p:${RT.T[i].sl || RT.T[i].spin ? 5 : 8}"></span><span class="nom">${RT.T[i].nom}</span></button><button class="etoile${fxFav[i] ? " on" : ""}" aria-label="Favori" title="Garder en favori avec son dosage"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg></button></div>`).join("")
+    $("#fx-grille").innerHTML = ids.map(i => `<div class="tr${i === fxId ? " on" : ""}" data-i="${i}"><button class="pose" title="Clic : choisir et régler. Double-clic : poser sur la coupe"><span class="vue" style="background-image:url(vignettes/${i}.jpg);--p:${RT.T[i].sl || RT.T[i].spin ? 5 : 8}"></span><span class="nom">${RT.T[i].nom}</span></button><button class="etoile${fxFav[i] ? " on" : ""}" aria-label="Favori" title="Garder en favori avec son dosage"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg></button></div>`).join("")
       || '<div class="vide">Aucun favori. Clique sur l\'étoile d\'une transition pour la garder ici avec son dosage.</div>';
     $$("#fx-grille .tr").forEach(d => {
       const i = d.dataset.i;
-      d.querySelector(".pose").onclick = () => { if (fxFam === "Favoris") { fxR = Object.assign({}, RT.REG, fxFav[i]); } fxId = i; fxPos = null; fxSel = null; fxDessine(); fxCurseurs(); fxMontre(i); fxPose(); };
+      const p = d.querySelector(".pose"); p.onclick = e => { if (e.detail < 2) fxChoisit(i, d); }; p.ondblclick = () => { fxChoisit(i, d); clearTimeout(fxVue); fxPose(); };
       d.onmouseenter = () => fxMontre(i, fxFam === "Favoris" ? Object.assign({}, RT.REG, fxFav[i]) : fxR); d.onmouseleave = () => { if (fxId) fxMontre(fxId); };
       d.querySelector(".etoile").onclick = () => { if (fxFav[i]) delete fxFav[i]; else fxFav[i] = Object.assign({}, fxR); localStorage.setItem("red-favoris", JSON.stringify(fxFav)); fxDessine(); };
     });
+  }
+  // Clic = choisir et régler, rien n'est posé. Double-clic = poser. (La grille n'est pas redessinée : sinon le double-clic se perd.)
+  let fxVue = null, fxFavLu = null, fxLaisse = null;
+  function fxChoisit(i, d) {
+    clearTimeout(fxTimer); if (fxSuite === fxPose) fxSuite = null;
+    if (fxFam !== "Favoris") fxFavLu = null; else if (fxFavLu !== i) { fxR = Object.assign({}, RT.REG, fxFav[i]); fxFavLu = i; }
+    if (fxSel) fxLaisse = fxSel.cle; fxId = i; fxPos = null; fxSel = null;
+    $$("#fx-grille .tr").forEach(x => x.classList.toggle("on", x === d)); fxCurseurs(); fxMontre(i);
+    bsStatus(RT.T[i].nom + " : règle-la, puis double-clique dessus pour la poser.", false);
+    clearTimeout(fxVue); fxVue = setTimeout(async () => { if (fxOccupe) return; fxOccupe = true; try { await fxMesImages(); } catch (e) {} fxOccupe = false; if (fxSuite) { const s = fxSuite; fxSuite = null; s(); } }, 450);
   }
   function fxTitre() { $("#fx-titre").textContent = fxId ? (fxSel ? "Calque : " : "Prochaine pose : ") + RT.T[fxId].nom : "Dosage"; }
   // Un calque RED sélectionné sur la timeline : le panneau reprend SES réglages, et les curseurs modifient celui-là.
   async function fxLitSel() {
     if (fxOccupe) return; let s = null; try { s = JSON.parse(await evalES("rtSelection()", true)); } catch (e) {} if (fxOccupe || !s) return;
-    if (!s.nom) { if (fxSel) { fxSel = null; fxPos = null; fxTitre(); } return; }
-    const cle = [s.id, s.piste, s.start, s.nom].join(); if (fxSel && fxSel.cle === cle) return;
+    if (!s.nom) { fxLaisse = null; if (fxSel) { fxSel = null; fxPos = null; fxTitre(); } return; }
+    const cle = [s.id, s.piste, s.start, s.nom].join(); if (fxSel ? fxSel.cle === cle : fxLaisse === cle) return; fxLaisse = null; // calque quitté pour choisir une autre transition : on ne le reprend pas
     const x = RT.denomme(s.nom); if (!x) return;
     clearTimeout(fxTimer); fxId = x.id; fxR = x.R; fxLum = x.lum; fxPos = String(+s.start + x.de * s.im); fxSeq = s.id; fxSel = { cle, piste: s.piste, start: s.start };
     if (x.bpm && !fxBpm()) { $("#bs-bpm").value = x.bpm; bsSaveBpm(); }
@@ -880,13 +890,13 @@ Réponds directement avec le script, sans introduction.`;
   function fxRedose() {
     fxMontre(fxId || (fxAp && fxAp.id) || "flash_secousse");
     localStorage.setItem("red-dosage", JSON.stringify(fxR));
-    clearTimeout(fxTimer); if (fxId && (fxPos || fxEnPose)) fxTimer = setTimeout(fxPose, 250);
+    clearTimeout(fxTimer); if (fxId && (fxPos || fxEnPose === fxId)) fxTimer = setTimeout(fxPose, 250);
   }
   function fxZero() { fxR = Object.assign({}, RT.REG); fxCurseurs(); fxRedose(); }
   // Une seule pose à la fois ; si on touche encore un réglage pendant ce temps, on rejoue la dernière demande.
   async function fxPose() {
     if (fxOccupe) { fxSuite = fxPose; return; }
-    fxOccupe = fxEnPose = true; const id = fxId;
+    const id = fxId; fxOccupe = true; fxEnPose = id;
     try {
       if (!fxPos) { fxLum = null; try { await fxMesImages(); } catch (e) {} }
       const r = await RT.poser(evalES, fxPrepare, id, Object.assign({}, fxR, { lum: fxLum }), fxPos, fxSeq, fxPos && fxSel);
@@ -944,7 +954,7 @@ Réponds directement avec le script, sans introduction.`;
   document.addEventListener("mouseenter", () => { if (fxAp) { fxAp.survol = true; fxAp.reveil(); } });
   document.addEventListener("mouseleave", () => { if (fxAp) { fxAp.survol = false; fxAp.reveil(); } });
   function fxMontre(id, R) { if (!fxAp) return; fxAp.reveil(); if (fxAp.id !== id) fxAp.debut(); fxAp.id = id; fxAp.R = R || fxR; fxAp.R.bpm = fxBpm(); fxAp.R.lum = null; }
-  function fxVitesse() { if (!fxAp) return; fxAp.reveil(); fxAp.vitesse = fxAp.vitesse === 1 ? .25 : 1; fxAp.debut(); $("#fx-vit").textContent = fxAp.vitesse === 1 ? "Vitesse réelle" : "Ralenti"; }
+  function fxVitesse() { if (!fxAp) return; fxAp.reveil(); fxAp.vitesse = fxAp.vitesse === 1 ? .25 : 1; fxAp.debut(); const l = $("#fx-lent"); l.classList.toggle("on", fxAp.vitesse !== 1); l.setAttribute("aria-pressed", fxAp.vitesse !== 1); }
   function fxFormat(w, h, fps) { if (fps && Math.abs(fps - fxFps) > .01) { fxFps = fps; fxCurseurs(); } if (!fxAp || !(w && h)) return; fxAp.format(w, h, fxFps); const e = $("#fx-ecran"), f = w + "/" + h; if (e.dataset.f !== f) { e.dataset.f = f; e.style.aspectRatio = f; fxRetaille(); } }
   // Remplace les images d'exemple par celles de la coupe visée.
   async function fxMesImages() {
@@ -956,7 +966,7 @@ Réponds directement avec le script, sans introduction.`;
   }
   // Taille de l'aperçu : la poignée se glisse, le choix est gardé. Sous 45 px, l'aperçu se cache.
   function fxTaille(h, garde) {
-    const d = $("#fx-poignee").parentNode, e = $("#fx-ecran"), g = $("#fx-grille"), voulu = h;
+    const d = $("#fx-poignee").closest(".dosage"), e = $("#fx-ecran"), g = $("#fx-grille"), voulu = h;
     // Jamais étiré (largeur du panneau), et la liste garde au moins une rangée.
     if (h !== null) h = h < 45 ? 0 : Math.round(Math.max(45, Math.min(h, (d.clientWidth - 24) * (fxAp ? fxAp.h / fxAp.w : .5625), innerHeight > 700 ? e.offsetHeight + g.clientHeight - 112 : innerHeight * .45)));
     d.classList.toggle("sans-apercu", h === 0); if (h) d.style.setProperty("--ap", h + "px"); else d.style.removeProperty("--ap");
@@ -974,7 +984,7 @@ Réponds directement avec le script, sans introduction.`;
 
   // ─── MISE À JOUR PAR INTERNET ───────────────────────────────────────────────
   // Compare la version locale à celle en ligne. Rien n'est écrit sans un clic, ni si un seul fichier est incomplet ou différent de son empreinte.
-  const VERSION = "2026.12.24.3", MAJ_URL = "https://raw.githubusercontent.com/redrecords78-ai/beatsyncer-panel/main/";
+  const VERSION = "2026.12.24.4", MAJ_URL = "https://raw.githubusercontent.com/redrecords78-ai/beatsyncer-panel/main/";
   let maj = null;
   const majNum = v => String(v).split(".").map(x => x.padStart(4, "0")).join("");
   async function majVerifie() {

@@ -1275,7 +1275,7 @@ function rtPose(D) {
     var cl = null;
     try {
         var seq = app.project.activeSequence, im = Number(seq.timebase), cible = Number(D.cible), i, j, k;
-        if (D.seq && D.seq !== seq.sequenceID) return "ERR:La séquence a changé : reclique sur la transition.";
+        if (D.seq && D.seq !== seq.sequenceID) return "ERR:La séquence a changé : double-clique sur la transition.";
         var m = rtModele(seq); if (!m) return "ERR:Calque modèle absent."; // vérifié avant d'enlever l'ancienne
         app.enableQE();
         var dispo = qe.project.getVideoEffectList(), noms = {}, L = [];
@@ -1288,11 +1288,12 @@ function rtPose(D) {
         if (D.ancien && seq.videoTracks.numTracks > D.ancien.piste) { var va = seq.videoTracks[D.ancien.piste].clips; for (i = 0; i < va.numItems; i++) if (String(va[i].start.ticks) === String(D.ancien.start) && rtEstRed(va[i])) vieux = va[i]; }
         if (vieux) vieux.remove(false, false); else rtEnleve(D.cible, true);
         var t0 = cible + D.de * im, t1 = cible + D.a * im, piste = -1;
-        for (var t = D.piste + 1; t < seq.videoTracks.numTracks && piste < 0; t++) {
-            var tr = seq.videoTracks[t], libre = !tr.isLocked() && !tr.isMuted(), stop = t1;
-            for (k = 0; k < tr.clips.numItems && libre; k++) { var c = tr.clips[k], d = Number(c.start.ticks), f = Number(c.end.ticks); if (f <= t0 || d >= t1) continue; if (!rtEstRed(c) || D.long || (d <= t0 && f >= t1)) libre = false; else if (d > t0) stop = Math.min(stop, d); }
-            if (libre) { piste = t; t1 = stop; }
-        }
+        // Au-dessus de tout ce qu'il croise (plans, images, titres, autres calques), entier. Un calque qu'on règle garde sa piste si elle est libre.
+        function prise(t) { var C = seq.videoTracks[t].clips; for (var z = 0; z < C.numItems; z++) if (Number(C[z].start.ticks) < t1 - im / 2 && Number(C[z].end.ticks) > t0 + im / 2) return true; return false; }
+        function ouverte(t) { var v = seq.videoTracks[t]; return !v.isLocked() && !v.isMuted(); }
+        var haut = D.piste; for (var t = D.piste + 1; t < seq.videoTracks.numTracks; t++) if (prise(t)) haut = t;
+        if (vieux && D.ancien.piste > D.piste && D.ancien.piste < seq.videoTracks.numTracks && ouverte(D.ancien.piste) && !prise(D.ancien.piste)) piste = D.ancien.piste;
+        for (t = haut + 1; t < seq.videoTracks.numTracks && piste < 0; t++) if (ouverte(t)) piste = t;
         if (piste < 0) {
             var nb = seq.videoTracks.numTracks; qe.project.getActiveSequence().addTracks(1, nb, 0);
             if (seq.videoTracks.numTracks <= nb) return "ERR:Ajoute une piste vidéo libre au-dessus."; piste = nb;

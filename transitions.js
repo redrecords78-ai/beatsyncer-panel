@@ -210,7 +210,7 @@ var RT = (function () {
     var I,t=id?T[id]:null,ici=false,cible;
     try{ I=JSON.parse(await ev('rtInfo('+(pos?'"'+pos+'"':'')+')')); }catch(e){ return {ok:false,msg:'Premiere ne répond pas.'}; }
     if(I.err) return {ok:false,msg:I.err};
-    if(pos&&seq&&I.id&&I.id!==seq) return {ok:false,autre:true,msg:'Autre séquence ouverte : clique sur une transition pour la poser ici.'};
+    if(pos&&seq&&I.id&&I.id!==seq) return {ok:false,autre:true,msg:'Autre séquence ouverte : double-clique sur une transition pour la poser ici.'};
     if(!t){ var r0=await ev('rtEnleve('+JSON.stringify(I.coupe||I.pos)+')'); return {ok:r0.indexOf('OK')===0,msg:r0==='OK:0'?'Aucune transition RED ici.':(r0.indexOf('OK')===0?'Transition enlevée':r0.replace(/^ERR:/,''))}; }
     if(I.coupe) cible=I.coupe;
     else if(I.sousPiste>=0&&!t.sl&&!t.z&&!t.spin){ cible=I.pos; ici=true; }

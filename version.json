@@ -1,10 +1,10 @@
 {
- "version": "2026.12.24.3",
- "note": "Aperçu plus petit, taille réglable avec la poignée. Pose réparée sur Windows.",
+ "version": "2026.12.24.4",
+ "note": "Double-clic pour poser, le calque passe au-dessus de tout ce qu'il croise, bouton Ralenti à part.",
  "fichiers": {
-  "host.jsx": "a5d3a3d0e9a60e9c43fc0dd8537d27431f321e416701bdaf72da1193b0198d6f",
-  "index.html": "62b8ed66c0e9ce5dd6317362aed23de557159ca421bf24e8e778ea2caaa0dae5",
-  "transitions.js": "9db6863c3f45d18c5f04707f98df4a3c3ca4600ea0197636ed403282c5ef90ce",
+  "host.jsx": "43feeda7c18d36fb1935eb7b4e81d54258dd9d227e592f5b52a3eb4628e2188a",
+  "index.html": "4e03c7811f8b547bda43ef2fdc7dea364cfd5d61deff2cc560039b85185286d8",
+  "transitions.js": "994309574a21461f0345cf1b14330fdc95c82f9ca3e203e3d8eaddf1df23a20b",
   "apercu.js": "6fd02f777391be86a8975bf6d07b684e31784e15bf2235fd892c49bbb0d61549",
   "calque-modele.xml": "85f11ce14e897d5474af9f61a07e95e2739d3ff77c82202db86c54d0d7210f36"
  }
