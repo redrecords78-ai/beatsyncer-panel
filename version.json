@@ -1,11 +1,11 @@
 {
- "version": "2026.12.24.6",
- "note": "Le calque se pose sur la première piste libre au-dessus de la coupe.",
+ "version": "2026.12.24.7",
+ "note": "Code protégé et nouvelle adresse de mise à jour. Rien ne change dans l'utilisation.",
  "fichiers": {
-  "host.jsx": "bda9129e270eeac01e19f6c3d6595bd4abfe2f672fa92bbd132f2123b2e67f78",
-  "index.html": "4ccdcd7260615314b93c65167d42f0edf6743107ba74388aa8f6a724257e5e2d",
-  "transitions.js": "be3c8108aaddf1f1886355c0397e2b0ef2faa8bc82054b8ebb28ace170eb5310",
-  "apercu.js": "d36eff9fa5771988eaf3b018d74f3ec84cd0a5e589057e9a354029b365ff5f30",
+  "host.jsx": "6bea1dc793b009a1d5d75d64434c2a1ce2e9c05ecd4b472ac10c537af2b804e4",
+  "index.html": "2515c962b16ab5250371ddbad7f0f1ba141b9c32fc557827ab6b9c25f89c3dc5",
+  "transitions.js": "b1fd6d0b34d63ab97fe223ba3a1679cca8eca5f185e617b86f67c23f50374678",
+  "apercu.js": "b5cf22281f61178c394df04fbf8ae029c4e75efab378725fcf25a4dcb4505287",
   "calque-modele.xml": "85f11ce14e897d5474af9f61a07e95e2739d3ff77c82202db86c54d0d7210f36"
  }
 }

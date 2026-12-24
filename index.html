@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<!-- © 2026 Red Record's — tous droits réservés — copie, modification et revente interdites -->
 <meta charset="UTF-8">
 <title>Claude Panel</title>
 <style>
@@ -12,18 +13,15 @@
   :focus-visible { outline:2px solid var(--rouge-clair); outline-offset:1px; }
   svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; display:block; }
   ::-webkit-scrollbar { width:7px; } ::-webkit-scrollbar-thumb { background:#3e3e45; border-radius:4px; } ::-webkit-scrollbar-track { background:transparent; }
-
   header { display:flex; align-items:center; gap:10px; padding:9px 12px; flex-shrink:0; }
   .logo { font-weight:800; letter-spacing:.2px; font-size:14px; white-space:nowrap; } .logo b { color:var(--rouge-clair); }
   .liaison { flex:1; min-width:0; display:flex; align-items:center; justify-content:flex-end; gap:7px; color:var(--doux); font-size:12px; }
   .liaison span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .liaison i { width:8px; height:8px; border-radius:50%; background:#77777f; flex-shrink:0; } .liaison.ok i { background:#46c46a; } .liaison.non i { background:var(--rouge); }
   .rond { padding:5px; border-radius:6px; color:var(--doux); } .rond:hover, .rond[aria-expanded=true] { background:var(--champ); color:var(--texte); }
-
   .tabs { display:flex; border-bottom:1px solid var(--trait); padding:0 6px; flex-shrink:0; }
   .tab { flex:1; min-width:0; padding:7px 2px 8px; color:var(--doux); font-size:11.5px; display:flex; flex-direction:column; align-items:center; gap:4px; border-bottom:2px solid transparent; margin-bottom:-1px; }
   .tab:hover { color:var(--texte); } .tab.active { color:var(--texte); border-color:var(--rouge); } .tab.active svg { color:var(--rouge-clair); }
-
   .content { flex:1; min-height:0; overflow-y:auto; }
   .panel { display:none; flex-direction:column; gap:10px; padding:12px; } .panel.active { display:flex; }
   .carte { background:var(--carte); border-radius:9px; padding:12px; display:flex; flex-direction:column; gap:10px; }
@@ -36,12 +34,9 @@
   input::placeholder, textarea::placeholder { color:#85858e; }
   label.coche { display:flex; align-items:center; gap:7px; color:var(--texte); font-size:13px; cursor:pointer; } input[type=checkbox], input[type=range] { accent-color:var(--rouge); }
   .pt { width:8px; height:8px; border-radius:50%; }
-
   .btn, .btn-generate { background:var(--champ); border-radius:6px; padding:8px 11px; font-weight:550; font-size:13px; text-align:center; }
   .btn:hover { background:#36363c; } .fort, .btn-generate { background:var(--rouge); color:#fff; } .fort:hover, .btn-generate:hover { background:#cf1f25; }
   button:disabled { opacity:.45; cursor:default; } .lien { color:var(--doux); font-size:12px; padding:3px 0; text-decoration:underline; text-underline-offset:3px; align-self:flex-start; } .lien:hover { color:var(--texte); }
-
-  /* Transitions */
   #panel-fx.active { height:100%; gap:0; padding:0; }
   .familles { display:flex; gap:4px; padding:10px 12px 8px; flex-wrap:wrap; flex-shrink:0; }
   .familles button { padding:4px 10px; border-radius:6px; color:var(--doux); font-size:12.5px; } .familles button:hover { color:var(--texte); } .familles button.on { background:var(--texte); color:#141416; font-weight:600; }
@@ -55,43 +50,34 @@
   .dosage { flex-shrink:0; background:var(--carte); border-top:1px solid var(--trait); padding:10px 12px 12px; } .dosage h2 { font-size:13px; font-weight:650; display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; } .dosage h2 .lien { font-weight:400; }
   .cur { display:grid; grid-template-columns:62px 1fr 42px; align-items:center; gap:8px; height:25px; color:var(--texte); font-size:12.5px; } .cur input { width:100%; } .cur output { text-align:right; font-variant-numeric:tabular-nums; color:var(--doux); }
   .cur.off { opacity:.35; } .dosage .btn { width:100%; margin-top:8px; }
-
   .ecran { display:block; position:relative; margin:0 auto 9px; height:var(--ap,min(15vh,140px)); max-width:100%; aspect-ratio:16/9; border-radius:7px; overflow:hidden; background:#000; } .ecran canvas { width:100%; height:100%; display:block; }
   .barre { position:relative; } .lent { position:absolute; right:0; top:-2px; font:inherit; font-size:11px; line-height:1; padding:4px 8px; border-radius:10px; border:1px solid var(--trait); background:none; color:#b5b5b5; cursor:pointer; } .lent:hover { color:#fff; } .lent.on { background:#e5484d; border-color:#e5484d; color:#fff; } .sans-apercu .lent { display:none; }
   .poignee { display:flex; align-items:center; justify-content:center; height:18px; margin:-3px 0 6px; cursor:ns-resize; touch-action:none; outline:none; } .poignee i { width:44px; height:4px; border-radius:2px; background:#6a6a6a; } .poignee:hover i, .poignee:focus-visible i, .poignee.tire i { background:#e5484d; }
   .sans-apercu .ecran { display:none !important; }
-
   .cad button.limite { opacity:.55; } .cad { display:flex; flex-wrap:wrap; gap:3px; align-items:center; margin:3px 0; } .cad button { flex:1; padding:4px 2px; border-radius:5px; background:var(--champ); color:var(--doux); font-size:12px; white-space:nowrap; } .cad button.on { background:var(--texte); color:#141416; font-weight:600; }
   .cad label { display:flex; align-items:center; gap:5px; margin-left:5px; } .cad label input[type=text] { width:50px; margin:0; padding:3px 6px; font-size:12.5px; } .cad > b { font-weight:500; font-size:12px; color:var(--doux); width:44px; } .cad .teinte { height:20px; border:2px solid transparent; } .cad .teinte.on { border-color:#fff; }
   .cad input.manque { border-color:var(--rouge-clair); }
-
-  /* Textes */
   .sous { display:flex; gap:4px; } .sous button { flex:1; padding:6px; border-radius:6px; color:var(--doux); background:var(--carte); } .sous button.on { background:var(--champ); color:var(--texte); font-weight:600; }
   .texte { display:none; } .texte.vu { display:flex; }
   .output-box { background:var(--champ); border-radius:6px; padding:9px; font-size:12.5px; white-space:pre-wrap; word-break:break-word; } .placeholder { color:var(--doux); } .spinner { display:none; color:var(--doux); }
   .error-msg { display:none; background:#3a1719; color:#ffb3b5; border-radius:6px; padding:8px 10px; font-size:12.5px; white-space:pre-wrap; }
   #cle { display:none; margin:0 12px 10px; } #cle.vu { display:flex; } .saved { display:none; color:#46c46a; font-size:12px; }
-
   footer { flex-shrink:0; border-top:1px solid var(--trait); max-height:32vh; overflow-y:auto; } footer .output-box { background:none; border-radius:0; padding:8px 12px; font-size:12px; color:var(--doux); } footer .error-msg { border-radius:0; }
-  /* Panneau étroit : on garde tout lisible, les noms d'onglets inactifs s'effacent */
   @media (max-width:330px) { .tab { font-size:0; gap:0; padding:9px 2px; } .tab.active { font-size:11px; gap:4px; padding:7px 2px 8px; flex:1.7; } .grille { grid-template-columns:1fr 1fr; } .panel { padding:8px; } .familles { padding:8px 8px 6px; gap:2px; } .familles button { padding:4px 7px; } .grille { padding:2px 8px 10px; } .liaison span { display:none; } }
   @media (max-width:330px) { .sous { flex-wrap:wrap; } .sous button { white-space:nowrap; } }
   @media (max-height:700px) { #panel-fx.active { height:auto; } .grille { overflow:visible; flex:none; } .dosage { position:static; } .cur { height:21px; } .dosage { padding:7px 12px 8px; } .dosage .btn { margin-top:4px; padding:5px; } }
 </style>
 </head>
 <body>
-
 <header>
   <span class="logo"><b>RED</b> BeatSyncer</span>
   <button class="liaison" id="liaison" onclick="bsTest()" title="Vérifier la connexion à Premiere"><i></i><span>Connexion…</span></button>
   <button class="rond" onclick="ouvreCle(this)" aria-expanded="false" title="Clé API (onglet Textes)" aria-label="Clé API"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg></button>
 </header>
-
 <div class="carte" id="cle">
   <label>Clé API Claude, utile seulement pour l'onglet Textes<input type="password" id="apiKeyInput" placeholder="sk-ant-..." style="margin-top:4px" /></label>
   <div class="rang"><button class="btn" onclick="saveKey()">Enregistrer la clé</button><span class="saved" id="savedMsg">Clé enregistrée</span></div>
 </div>
-
 <nav class="tabs">
   <button class="tab active" data-t="fx"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 9-12h-6z"/></svg>Transitions</button>
   <button class="tab" data-t="beat"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg>Rythme</button>
@@ -100,9 +86,7 @@
   <button class="tab" data-t="txt"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10"/></svg>Textes</button>
 </nav>
 <button class="btn fort" id="maj" style="display:none;width:auto;margin:8px 12px 0" onclick="majInstalle()"></button>
-
 <div class="content">
-
   <div class="panel active" id="panel-fx">
     <div class="familles" id="fx-fam"></div>
     <div class="grille" id="fx-grille"></div>
@@ -115,7 +99,6 @@
       <button class="btn" onclick="fxEnleve()">Enlever la transition sous la tête de lecture</button>
     </div>
   </div>
-
   <div class="panel" id="panel-beat">
     <section class="carte">
       <h2>Tempo de l'instru</h2>
@@ -147,7 +130,6 @@
       <button class="lien" onclick="bsCutTest()">Essayer une seule coupe à la tête de lecture</button>
     </section>
   </div>
-
   <div class="panel" id="panel-cale">
     <section class="carte">
       <h2>Caler les rushs sur le drop <button class="aide-btn" aria-label="Aide">?</button></h2>
@@ -162,7 +144,6 @@
       <div class="rang"><button class="btn" onclick="bsGapsPreview()">Voir les vides</button><button class="btn fort" onclick="bsCloseGaps()">Fermer les vides</button></div>
     </section>
   </div>
-
   <div class="panel" id="panel-rush">
     <section class="carte">
       <h2>Sélectionner par cadence <button class="aide-btn" aria-label="Aide">?</button></h2>
@@ -173,7 +154,6 @@
       <button class="lien" onclick="bsColorDiag()">Où est cadences.txt ?</button>
     </section>
   </div>
-
   <div class="panel" id="panel-txt">
     <div class="sous"><button class="on" data-x="yt">Description</button><button data-x="chapters">Chapitres</button><button data-x="voix">Voix-off</button></div>
     <section class="carte texte vu" id="txt-yt">
@@ -199,838 +179,13 @@
     </section>
   </div>
 </div>
-
 <footer aria-live="polite">
   <div class="error-msg" id="err-beat"></div>
   <div class="output-box" id="out-beat">Prêt.</div>
 </footer>
-
 <script src="transitions.js"></script>
 <script src="apercu.js"></script>
-<script>
-  const MODEL = "claude-haiku-4-5-20251001";
-  const API_URL = "https://api.anthropic.com/v1/messages";
-
-  window.onload = () => {
-    const saved = localStorage.getItem("claude_api_key");
-    if (saved) {
-      document.getElementById("apiKeyInput").value = saved;
-      document.getElementById("savedMsg").style.display = "inline";
-    }
-  };
-
-  function saveKey() {
-    const key = document.getElementById("apiKeyInput").value.trim();
-    if (!key) return;
-    localStorage.setItem("claude_api_key", key);
-    const msg = document.getElementById("savedMsg");
-    msg.style.display = "block";
-    setTimeout(() => msg.style.display = "none", 2000);
-  }
-
-  function buildPrompt(type) {
-    if (type === "yt") {
-      const titre = document.getElementById("yt-titre").value.trim();
-      const infos = document.getElementById("yt-infos").value.trim();
-      return `Tu es un assistant pour créateurs YouTube de contenu musical et production.
-
-Écris une description YouTube optimisée SEO pour cette vidéo :
-Titre : ${titre || "(non précisé)"}
-${infos ? "Infos : " + infos : ""}
-
-La description doit :
-- Commencer par 2-3 phrases d'accroche naturelles (pas de spam de mots-clés)
-- Inclure les mots-clés pertinents de façon fluide
-- Avoir une section "Dans cette vidéo :" avec les points clés
-- Terminer par un call-to-action (abonnement, commentaire)
-- Faire 150-250 mots maximum
-- Ton décontracté et authentique, pas corporate
-
-Réponds directement avec la description, sans introduction de ta part.`;
-    }
-
-    if (type === "chapters") {
-      const plan = document.getElementById("ch-plan").value.trim();
-      const context = document.getElementById("ch-context").value.trim();
-      return `Tu es un assistant pour créateurs YouTube.
-
-Formate et optimise ces chapitres pour YouTube (format HH:MM:SS ou MM:SS) :
-${plan}
-${context ? "Contexte : " + context : ""}
-
-Règles :
-- Garde les timecodes exacts
-- Rends les titres de chapitres accrocheurs et clairs (3-5 mots max)
-- Le premier chapitre doit commencer à 0:00
-- Format : 0:00 Titre du chapitre
-
-Réponds directement avec la liste formatée, sans introduction.`;
-    }
-
-    if (type === "voix") {
-      const sujet = document.getElementById("vo-sujet").value.trim();
-      const duree = document.getElementById("vo-duree").value.trim();
-      const ton = document.getElementById("vo-ton").value.trim();
-      return `Tu es un assistant pour créateurs de contenu musical.
-
-Écris un script de voix-off pour cette séquence vidéo :
-Sujet : ${sujet || "(non précisé)"}
-Durée : ${duree || "30-45 secondes"}
-Ton : ${ton || "décontracté et pédagogique"}
-
-Le script doit :
-- Être naturel à lire à voix haute
-- Aller droit au but, pas de remplissage
-- Utiliser le vocabulaire de la prod musicale si pertinent
-- Être calibré pour la durée indiquée (~130 mots/minute)
-
-Réponds directement avec le script, sans introduction.`;
-    }
-  }
-
-  async function generate(type) {
-    const apiKey = localStorage.getItem("claude_api_key") || document.getElementById("apiKeyInput").value.trim();
-    const errEl = document.getElementById("err-" + type);
-    const outEl = document.getElementById("out-" + type);
-    const spinEl = document.getElementById("spin-" + type);
-    const btns = document.querySelectorAll(".btn-generate");
-
-    errEl.style.display = "none";
-
-    if (!apiKey || !apiKey.startsWith("sk-ant-")) {
-      errEl.textContent = "Clé API manquante ou invalide. Colle ta clé sk-ant-... avec l’icône clé en haut, puis enregistre.";
-      errEl.style.display = "block";
-      return;
-    }
-
-    const prompt = buildPrompt(type);
-    if (!prompt) return;
-
-    btns.forEach(b => b.disabled = true);
-    spinEl.style.display = "block";
-    outEl.innerHTML = '<span class="placeholder">Génération en cours...</span>';
-
-    try {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": apiKey,
-          "anthropic-version": "2023-06-01",
-          "anthropic-dangerous-direct-browser-access": "true"
-        },
-        body: JSON.stringify({
-          model: MODEL,
-          max_tokens: 1024,
-          messages: [{ role: "user", content: prompt }]
-        })
-      });
-
-      if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err.error?.message || "Erreur API " + res.status);
-      }
-
-      const data = await res.json();
-      const text = data.content?.[0]?.text || "";
-      outEl.textContent = text;
-
-    } catch (e) {
-      errEl.textContent = "Erreur : " + e.message;
-      errEl.style.display = "block";
-      outEl.innerHTML = '<span class="placeholder">Échec de la génération.</span>';
-    } finally {
-      btns.forEach(b => b.disabled = false);
-      spinEl.style.display = "none";
-    }
-  }
-
-  function copy(id) {
-    const text = document.getElementById(id).textContent;
-    if (!text || text.includes("apparaîtra ici") || text.includes("Échec")) return;
-    const btn = event.target;
-    const secours = () => { const z = document.createElement("textarea"); z.value = text; document.body.appendChild(z); z.select(); document.execCommand("copy"); z.remove(); };
-    navigator.clipboard.writeText(text).catch(secours).then(() => {
-      btn.textContent = "Copié !";
-      setTimeout(() => btn.textContent = "Copier", 1500);
-    });
-  }
-
-  // ─── BEATSYNCER ─────────────────────────────────────────────────────────────
-  // Mini-pont vers Premiere : appelle une fonction de host.jsx et renvoie le resultat.
-  let bsEnCours = 0;
-  function evalES(script, fond) {
-    return new Promise((resolve) => {
-      if (window.__adobe_cep__ && window.__adobe_cep__.evalScript) {
-        if (!fond) bsEnCours++;
-        // On n'abandonne jamais une demande en cours (elle finirait posée deux fois) : on prévient seulement.
-        const lent = fond ? 0 : setTimeout(() => bsStatus("Premiere met du temps à répondre. Regarde s'il a une fenêtre ouverte.", false), 15000);
-        window.__adobe_cep__.evalScript(script, (res) => { clearTimeout(lent); if (!fond) bsEnCours--; resolve(res === "EvalScript error." ? "ERR:script" : String(res)); });
-      } else {
-        resolve("ERR:not_in_premiere");
-      }
-    });
-  }
-
-  function bsStatus(msg, isError) {
-    const out = document.getElementById("out-beat");
-    const err = document.getElementById("err-beat");
-    err.style.display = "none";
-    if (isError) {
-      err.textContent = msg;
-      err.style.display = "block";
-    } else {
-      out.textContent = msg;
-    }
-  }
-
-  // Pendant qu'une action tourne, un deuxième clic sur un bouton d'action est ignoré.
-  document.addEventListener("click", e => { if (bsEnCours && e.target.closest("#panel-beat .btn,#panel-cale .btn,#panel-rush .btn,#panel-beat .lien,#panel-cale .lien,#panel-rush .lien")) { e.stopPropagation(); e.preventDefault(); } }, true);
-  window.addEventListener("error", e => { if (e.message) bsStatus("Erreur du panneau : " + e.message, true); });
-  const nombre = id => { const v = parseFloat((document.getElementById(id).value || "").replace(",", ".")); return isFinite(v) ? v : ""; };
-
-  // Traduit les retours bruts de host.jsx en messages clairs.
-  function bsExplain(res) {
-    if (res === "ERR:script")          return "Premiere n'a pas pu lancer l'action. Ferme puis rouvre le panneau et réessaie.";
-    if (res === "ERR:not_in_premiere") return "Le panel n'est pas connecté à Premiere (lance-le depuis Fenêtre > Extensions).";
-    if (res === "ERR:no_sequence")    return "Aucune séquence active. Ouvre une séquence dans Premiere puis réessaie.";
-    if (res === "ERR:no_times")       return "Aucun temps calculé (vérifie le BPM et la durée).";
-    if (res === "ERR:qe_no_sequence") return "Moteur de coupe (QE) inaccessible. Clique une fois dans la timeline puis réessaie.";
-    if (res === "ERR:bad_anchor")     return "Point de calage invalide. Clique « Définir le drop » d'abord.";
-    if (res === "ERR:no_marked_clips") return "Aucun rush marqué trouvé. Mets un marqueur sur le drop de chaque rush (et pas sur l'instru).";
-    if (res === "ERR:no_selection")    return "Rien de sélectionné. Sélectionne sur la timeline les rushs à caler.";
-    if (res === "ERR:no_marked_selection") return "Les clips sélectionnés n'ont pas de marqueur. Mets un marqueur (M) sur le drop de chaque rush à caler.";
-    if (res === "ERR:no_gaps")         return "Aucun vide à combler sur les pistes ciblées (ou un seul clip par piste).";
-    if (res && res.indexOf("ERR:no_cadences_file") === 0) {
-      const ou = res.substring("ERR:no_cadences_file:".length);
-      return "cadences.txt introuvable. Cherché dans : " + (ou || "(aucun chemin)") + ". Lance scan-cadences.ps1 -Dossier \"<le dossier des rushs>\".";
-    }
-    if (res === "ERR:cadences_vide")    return "cadences.txt est vide ou illisible. Relance scan-cadences.ps1.";
-    if (res === "ERR:no_clip")          return "Aucun clip sur les pistes vidéo de la séquence active.";
-    if (res === "ERR:no_setselected")   return "Cette version de Premiere ne permet pas non plus de sélectionner par script. Envoie-moi le résultat de « Tester l'API ».";
-    if (res === "ERR:aucun_clip_cadence") return "Aucun clip de cette cadence sur la timeline (ou les noms ne correspondent pas à cadences.txt).";
-    if (res === "ERR:aucun_ralenti")      return "Aucun ralenti sur la timeline : aucun clip posé n'a un media .MP4. (Les ralentis du S5 sont des .MP4 1920x1080, les rushs normaux des .MOV 4K.)";
-    if (res === "ERR:no_timeline_label_api") return "Cette version de Premiere ne permet pas de colorer un clip de la timeline par script (ni TrackItem, ni QE). Lance « Tester l'API » et envoie-moi le résultat.";
-    if (res === "ERR:no_setcolorlabel") return "Cette version de Premiere n'expose pas setColorLabel() — la coloration automatique n'est pas possible ici.";
-    if (res === "ERR:bad_color")        return "Couleur invalide (choisis-en une dans les deux listes).";
-    if (res && res.indexOf("ERR:") === 0) return "Erreur Premiere : " + res.substring(4);
-    return null;
-  }
-
-  async function bsTest() {
-    bsStatus("Test de connexion…", false);
-    const res = await evalES("bsPing()");
-    const problem = bsExplain(res);
-    if (problem) { bsStatus(problem, true); return; }
-    bsStatus("✓ Connecté. Séquence active : « " + res.substring(3) + " ». Tout est prêt.", false);
-    bsRestoreBpm(); liaison();
-  }
-
-  // Calcule TOUS les temps de la grille (un marqueur par temps).
-  function bsComputeTimes() {
-    const bpm = parseFloat(document.getElementById("bs-bpm").value.replace(",", "."));
-    const offset = parseFloat(document.getElementById("bs-offset").value.replace(",", ".")) || 0;
-    const duree = parseFloat(document.getElementById("bs-duree").value.replace(",", "."));
-
-    if (!bpm || bpm <= 0) return { error: "Indique un BPM valide (ex: 140)." };
-    if (!duree || duree <= 0) return { error: "Indique une durée à couvrir en secondes (ex: 30)." };
-
-    const interval = 60 / bpm;          // durée d'un temps en secondes
-    const times = [];
-    if (duree / interval > 3000) return { error: "Trop de temps à poser (" + Math.round(duree / interval) + "). Réduis la durée." };
-    for (let i = 0; i * interval <= duree + 0.0001; i++) times.push(Math.round((offset + i * interval) * 1e5) / 1e5);
-    if (times.length === 0) return { error: "Aucun temps généré, vérifie tes valeurs." };
-    if (times.length > 3000) return { error: "Trop de marqueurs (" + times.length + "). Réduis la durée." };
-    return { times };
-  }
-
-  // Lit la position de la tête de lecture dans Premiere et la met comme départ.
-  async function bsUsePlayhead() {
-    const res = await evalES("bsGetPlayhead()");
-    const problem = bsExplain(res);
-    if (problem) { bsStatus(problem, true); return; }
-    if (res && res.indexOf("OK:") === 0) {
-      const sec = Math.round(parseFloat(res.substring(3)) * 1000) / 1000;
-      document.getElementById("bs-offset").value = sec;
-      bsStatus("✓ Départ calé sur la tête de lecture : " + sec + " s. Tu peux poser les marqueurs.", false);
-    } else {
-      bsStatus("Réponse inattendue : " + res, true);
-    }
-  }
-
-  async function bsPlaceMarkers() {
-    const showMeasures = document.getElementById("bs-show-measures").checked;
-    const showBeats = document.getElementById("bs-show-beats").checked;
-    if (!showMeasures && !showBeats) { bsStatus("Coche au moins « Mesures » ou « Temps ».", true); return; }
-
-    const r = bsComputeTimes();
-    if (r.error) { bsStatus(r.error, true); return; }
-    const bpb = parseInt(document.getElementById("bs-bpb").value, 10) || 4;
-
-    // Sépare les débuts de mesure (tous les bpb temps) des autres temps.
-    const measureTimes = [], otherBeats = [];
-    r.times.forEach((t, i) => { (i % bpb === 0 ? measureTimes : otherBeats).push(t); });
-
-    bsStatus("Pose des marqueurs…", false);
-    const done = [];
-
-    // Mesures seules → rouge ; Temps seuls → tous les temps en cyan ; les deux → grille complète.
-    if (showMeasures) {
-      const res = await evalES('bsAddMarkersColored("' + measureTimes.join(",") + '",1,"Mesure")');
-      const p = bsExplain(res); if (p) { bsStatus(p, true); return; }
-      if (res.indexOf("OK:") === 0) done.push(+res.substring(3) ? res.substring(3) + " mesures" : "mesures déjà en place");
-    }
-    if (showBeats) {
-      // si "Mesures" est aussi coché, on ne re-pose que les temps intermédiaires ; sinon tous les temps.
-      const list = showMeasures ? otherBeats : r.times;
-      const res = await evalES('bsAddMarkersColored("' + list.join(",") + '",7,".")');
-      const p = bsExplain(res); if (p) { bsStatus(p, true); return; }
-      if (res.indexOf("OK:") === 0) done.push(+res.substring(3) ? res.substring(3) + " temps" : "temps déjà en place");
-    }
-    bsStatus("✓ Posé : " + done.join(" + ") + ". Regarde ta timeline !", false);
-  }
-
-  async function bsClear() {
-    bsStatus("Suppression des marqueurs…", false);
-    const res = await evalES("bsClearMarkers()");
-    const problem = bsExplain(res);
-    if (problem) { bsStatus(problem, true); return; }
-    if (res && res.indexOf("OK:") === 0) {
-      const [n, g] = res.substring(3).split("/");
-      bsStatus("✓ " + n + " marqueurs effacés." + (+g ? " Tes propres marqueurs sont gardés (" + g + ")." : ""), false);
-    } else {
-      bsStatus("Réponse inattendue : " + res, true);
-    }
-  }
-
-  // Sécurité : duplique la séquence active et ouvre la copie (pour couper dessus).
-  async function bsDuplicate() {
-    bsStatus("Duplication de la séquence…", false);
-    const res = await evalES("bsDuplicateSequence()");
-    const problem = bsExplain(res);
-    if (problem) { bsStatus(problem, true); return; }
-    if (res && res.indexOf("OK:") === 0) {
-      bsStatus("✓ Copie créée et ouverte : « " + res.substring(3) + " ». Tu peux couper ici sans risque, l'originale est intacte.", false);
-    } else {
-      bsStatus("Réponse inattendue : " + res, true);
-    }
-  }
-
-  // DIAGNOSTIC : lit la timeline et affiche ce que l'API expose (ne modifie rien).
-  async function bsDiag() {
-    bsStatus("Analyse de la timeline…", false);
-    const res = await evalES("bsDiagTimeline()");
-    const problem = bsExplain(res);
-    if (problem) { bsStatus(problem, true); return; }
-    if (res && res.indexOf("OK:") === 0) {
-      bsStatus("DIAGNOSTIC :\n" + res.substring(3).split("  ||  ").join("\n"), false);
-    } else {
-      bsStatus("Réponse : " + res, true);
-    }
-  }
-
-  // Définit le point d'ancrage (drop) à partir de la tête de lecture.
-  async function bsSetAnchor() {
-    const res = await evalES("bsGetPlayhead()");
-    const problem = bsExplain(res);
-    if (problem) { bsStatus(problem, true); return; }
-    if (res && res.indexOf("OK:") === 0) {
-      const sec = Math.round(parseFloat(res.substring(3)) * 1000) / 1000;
-      document.getElementById("bs-anchor").value = sec;
-      bsStatus("✓ Drop défini à " + sec + " s. Marque tes rushs puis fais « Aperçu ».", false);
-    } else { bsStatus("Réponse inattendue : " + res, true); }
-  }
-
-  // APERÇU : montre où chaque rush marqué serait placé (sans rien toucher).
-  async function bsPreviewRushes() {
-    const anchor = nombre("bs-anchor");
-    if (anchor === "") { bsStatus("Définis d'abord le drop (tête de lecture).", true); return; }
-    bsStatus("Analyse des rushs marqués…", false);
-    const res = await evalES('bsPreviewRushes("' + anchor + '")');
-    const problem = bsExplain(res);
-    if (problem) { bsStatus(problem, true); return; }
-    if (res && res.indexOf("OK:") === 0) {
-      const body = res.substring(3);
-      const sep = body.indexOf("::");
-      const n = body.substring(0, sep);
-      const detail = body.substring(sep + 2).split("  |  ").join("\n");
-      bsStatus("" + n + " rush(s) marqué(s) — départs prévus :\n" + detail, false);
-    } else { bsStatus("Réponse : " + res, true); }
-  }
-
-  // Place réellement les rushs marqués, drop aligné sur l'ancrage.
-  async function bsRunPlaceRushes() {
-    const anchor = nombre("bs-anchor");
-    if (anchor === "") { bsStatus("Définis d'abord le drop (tête de lecture).", true); return; }
-    bsStatus("Placement des rushs…", false);
-    const res = await evalES('bsPlaceRushesOnAnchor("' + anchor + '")');
-    const problem = bsExplain(res);
-    if (problem) { bsStatus(problem, true); return; }
-    if (res && res.indexOf("OK:") === 0) {
-      bsStatus("✓ " + res.substring(3) + " rush(s) placé(s), drop aligné sur " + anchor + " s. Va caler au détail.", false);
-    } else { bsStatus("Échec du placement : " + res, true); }
-  }
-
-  // APERÇU : décalage de chaque clip SÉLECTIONNÉ (sans rien bouger).
-  async function bsPreviewSel() {
-    const anchor = nombre("bs-anchor");
-    if (anchor === "") { bsStatus("Définis d'abord le drop (tête de lecture).", true); return; }
-    bsStatus("Analyse de la sélection…", false);
-    const res = await evalES('bsPreviewSelectedShift("' + anchor + '")');
-    const problem = bsExplain(res);
-    if (problem) { bsStatus(problem, true); return; }
-    if (res && res.indexOf("OK:") === 0) {
-      const body = res.substring(3);
-      const sep = body.indexOf("::");
-      const n = body.substring(0, sep);
-      const detail = body.substring(sep + 2).split("  |  ").join("\n");
-      bsStatus("" + n + " clip(s) à caler (vidéo+audio comptés) :\n" + detail, false);
-    } else { bsStatus("Réponse : " + res, true); }
-  }
-
-  // CALE réellement les clips sélectionnés (glisse sur place, audio lié inclus).
-  async function bsMoveSel() {
-    const anchor = nombre("bs-anchor");
-    if (anchor === "") { bsStatus("Définis d'abord le drop (tête de lecture).", true); return; }
-    bsStatus("Calage des clips sélectionnés…", false);
-    const res = await evalES('bsMoveSelectedToAnchor("' + anchor + '")');
-    const problem = bsExplain(res);
-    if (problem) { bsStatus(problem, true); return; }
-    if (res && res.indexOf("OK:") === 0) {
-      bsStatus("✓ Calage : " + res.substring(3) + ".\n(glissés = bougés simplement · rognés = tête coupée). Vérifie surtout l'audio des rushs rognés.", false);
-    } else { bsStatus("Échec du calage : " + res, true); }
-  }
-
-  // APERÇU : compte les vides sur les pistes ciblées (sans rien toucher).
-  async function bsGapsPreview() {
-    bsStatus("Analyse des vides…", false);
-    const res = await evalES("bsCloseGapsPreview()");
-    const problem = bsExplain(res);
-    if (problem) { bsStatus(problem, true); return; }
-    if (res && res.indexOf("OK:") === 0) {
-      bsStatus("Vides détectés :\n" + res.substring(3).split("  |  ").join("\n"), false);
-    } else { bsStatus("Réponse : " + res, true); }
-  }
-
-  // RACCORDE : ferme les vides (tire les clips vers la gauche).
-  async function bsCloseGaps() {
-    bsStatus("Raccordement des pistes…", false);
-    const res = await evalES("bsCloseGaps()");
-    const problem = bsExplain(res);
-    if (problem) { bsStatus(problem, true); return; }
-    if (res && res.indexOf("OK:") === 0) {
-      bsStatus("✓ " + res.substring(3) + ".\nVérifie la synchro si tu avais de l'audio lié sur d'autres pistes.", false);
-    } else { bsStatus("Échec du raccordement : " + res, true); }
-  }
-
-  // TEST : une seule coupe à la tête de lecture (pour valider le mécanisme).
-  async function bsCutTest() {
-    const includeAudio = document.getElementById("bs-cut-audio").checked ? "1" : "0";
-    bsStatus("Test : 1 coupe à la tête de lecture…", false);
-    const res = await evalES('bsCutAtPlayhead("' + includeAudio + '")');
-    const problem = bsExplain(res);
-    if (problem) { bsStatus(problem, true); return; }
-    if (res && res.indexOf("OK:") === 0) {
-      bsStatus("✓ Test réussi : " + res.substring(3) + " coupe posée à la tête de lecture. Si elle est au bon endroit, lance « Couper les mesures ».", false);
-    } else {
-      bsStatus("La coupe a échoué : " + res + "\nCopie-moi ce message, c'est l'API razor qui coince.", true);
-    }
-  }
-
-  // Coupe la timeline sur chaque mesure (ou toutes les X mesures).
-  async function bsRunCutMeasures() {
-    const r = bsComputeTimes();
-    if (r.error) { bsStatus(r.error, true); return; }
-    const bpb = parseInt(document.getElementById("bs-bpb").value, 10) || 4;
-    const every = parseInt(document.getElementById("bs-cut-every").value, 10) || 1;
-    const includeAudio = document.getElementById("bs-cut-audio").checked ? "1" : "0";
-
-    // débuts de mesure, puis 1 mesure sur "every", sans la coupe à 0.
-    const measureTimes = r.times.filter((t, i) => i % bpb === 0);
-    const cutTimes = measureTimes.filter((t, idx) => idx % every === 0).filter(t => t > 0.001);
-    if (!cutTimes.length) { bsStatus("Aucune coupe à poser (vérifie BPM / durée / départ).", true); return; }
-
-    bsStatus("Pose de " + cutTimes.length + " coupes…", false);
-    const res = await evalES('bsCutMeasures("' + cutTimes.join(",") + '","' + includeAudio + '")');
-    const problem = bsExplain(res);
-    if (problem) { bsStatus(problem, true); return; }
-    if (res && res.indexOf("OK:") === 0) {
-      bsStatus("✓ " + res.substring(3) + " coupes posées (toutes les " + every + " mesure" + (every > 1 ? "s" : "") + ").", false);
-    } else {
-      bsStatus("Échec des coupes : " + res, true);
-    }
-  }
-
-  // ─── SÉLECTION PAR CADENCE ──────────────────────────────────────────────────
-  // Premiere 26.3 ne permet PAS de colorer un clip de timeline par script
-  // (ni TrackItem.setColorLabel, ni le QE DOM — vérifié le 15/08/2026).
-  // On sélectionne donc, et on applique l'étiquette d'un clic droit.
-
-  // Diagnostic : dit où le script cherche la table et s'il la trouve.
-  async function bsColorDiag() {
-    bsStatus("Recherche de cadences.txt…", false);
-    const res = await evalES("bsCadencesDiag()");
-    const problem = bsExplain(res);
-    if (problem) { bsStatus(problem, true); return; }
-    bsStatus(res.substring(3), false);
-  }
-
-  // Complète cadences.txt avec les rushs de la timeline qu'il ne connaît pas encore
-  // (ffprobe, cadence TOURNÉE). Rend la sélection 25/50 automatique pour tous les
-  // projets, sans relancer scan-cadences.ps1. Sans Node (manifest), on ne fait rien
-  // et l'ancien fonctionnement reste valable.
-  const BS_FFPROBE = "C:\\Program Files\\Shutter Encoder\\Library\\ffprobe.exe";
-  const BS_EXT_VIDEO = [".mov", ".mp4", ".mxf", ".avi", ".m4v", ".mts", ".m2ts"];
-  async function bsCompleteCadences() {
-    const req = (typeof require === "function") ? require : (window.cep_node && window.cep_node.require);
-    if (!req) return;
-    const fs = req("fs"), path = req("path"), { execFile } = req("child_process");
-    if (!fs.existsSync(BS_FFPROBE)) return;
-
-    const res = await evalES("bsListeMedias()");
-    if (!res || res.indexOf("OK:") !== 0) return;
-    const chemins = res.substring(3).split("\n").filter(Boolean);
-
-    const fichier = path.join(process.env.APPDATA, "Adobe", "CEP", "extensions", "ClaudePanel", "cadences.txt");
-    const connus = {};
-    if (fs.existsSync(fichier)) {
-      fs.readFileSync(fichier, "utf8").split(/\r?\n/).forEach(l => {
-        const eq = l.lastIndexOf("=");
-        if (l && l[0] !== "#" && eq > 0) connus[l.substring(0, eq).toUpperCase()] = true;
-      });
-    }
-    const racine = c => path.basename(c, path.extname(c)).toUpperCase();
-    const manquants = chemins.filter(c => BS_EXT_VIDEO.includes(path.extname(c).toLowerCase())
-      && !connus[racine(c)] && fs.existsSync(c));
-    if (!manquants.length) return;
-
-    const nouvelles = [];
-    for (let i = 0; i < manquants.length; i++) {
-      bsStatus("Lecture de la cadence des nouveaux rushs… " + (i + 1) + "/" + manquants.length, false);
-      const brut = await new Promise(ok => execFile(BS_FFPROBE,
-        ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", manquants[i]],
-        { windowsHide: true }, (err, sortie) => ok(err ? "" : String(sortie).trim())));
-      const m = brut.match(/^(\d+)\/(\d+)$/);
-      if (!m || +m[2] === 0) continue;
-      const fps = Math.round(+m[1] / +m[2] * 100) / 100;
-      nouvelles.push(racine(manquants[i]) + "=" + fps);  // 25 reste "25", 29.97 reste "29.97"
-    }
-    if (!nouvelles.length) return;
-    if (!fs.existsSync(fichier)) fs.writeFileSync(fichier, "# cadences.txt - complete automatiquement par le panel\n", "utf8");
-    const actuel = fs.readFileSync(fichier, "utf8");
-    fs.appendFileSync(fichier, (actuel.endsWith("\n") ? "" : "\n") + nouvelles.join("\n") + "\n", "utf8");
-    try { fs.copyFileSync(fichier, "F:\\CLAUDE\\PREMIERE\\ClaudePanel\\cadences.txt"); } catch (e) {}
-  }
-
-  // Sélectionne les clips d'une cadence ; l'étiquette est appliquée à la main.
-  async function bsSelectCadence(ips, etiquette) {
-    if (ips !== "120") { try { await bsCompleteCadences(); } catch (e) {} }
-    bsStatus("Sélection des clips " + etiquette + "…", false);
-    const res = await evalES('bsSelectByCadence("' + ips + '")');
-    const problem = bsExplain(res);
-    if (problem) { bsStatus(problem, true); return; }
-    bsStatus("✓ " + res.substring(3) + " clip(s) " + etiquette + " sélectionné(s) sur la timeline. "
-      + "Applique maintenant l'étiquette : clic droit sur la sélection > Étiquette > la couleur voulue.", false);
-  }
-  function bsSelect50()  { bsSelectCadence("50", "en 50 ips"); }
-  function bsSelect25()  { bsSelectCadence("25", "en 25 ips"); }
-  function bsSelect120() { bsSelectCadence("120", "au ralenti (S&Q)"); }
-
-  // ─── MÉMOIRE DU BPM (par projet Premiere) ───────────────────────────────────
-  // Le BPM saisi est sauvegardé par projet et re-rempli automatiquement à l'ouverture.
-  let _bsProject = "";
-  async function bsRefreshProject() {
-    const res = await evalES("bsGetProjectName()");
-    if (res && res.indexOf("OK:") === 0) _bsProject = res.substring(3);
-    return _bsProject;
-  }
-  function bsBpmKey() { return "bs-bpm:" + (_bsProject || "default"); }
-  function bsSaveBpm() {
-    const f = document.getElementById("bs-bpm");
-    if (f && f.value.trim()) localStorage.setItem(bsBpmKey(), f.value.trim());
-  }
-  async function bsRestoreBpm() {
-    await bsRefreshProject();
-    const f = document.getElementById("bs-bpm");
-    const saved = localStorage.getItem(bsBpmKey());
-    if (f && saved && !f.value.trim()) {
-      f.value = saved; fxCurseurs();
-      bsStatus("BPM mémorisé pour « " + (_bsProject || "ce projet") + " » : " + saved + " (modifiable).", false);
-    }
-  }
-  (function bsInitBpmMemory() {
-    const f = document.getElementById("bs-bpm");
-    if (f) {
-      f.addEventListener("focus", bsRefreshProject); // recale le projet courant
-      f.addEventListener("input", bsSaveBpm);         // sauvegarde à chaque frappe
-    }
-    setTimeout(bsRestoreBpm, 800); // laisse le temps à CEP de se connecter à Premiere
-  })();
-
-  // ─── NAVIGATION ─────────────────────────────────────────────────────────────
-  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-  function switchTab(tab) {
-    $$(".tab").forEach(t => t.classList.toggle("active", t.dataset.t === tab));
-    $$(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
-    localStorage.setItem("red-onglet", tab);
-  }
-  $$(".tab").forEach(t => t.onclick = () => switchTab(t.dataset.t));
-  $$(".sous button").forEach(b => b.onclick = () => {
-    $$(".sous button").forEach(x => x.classList.toggle("on", x === b));
-    $$(".texte").forEach(x => x.classList.toggle("vu", x.id === "txt-" + b.dataset.x));
-  });
-  $$(".aide-btn").forEach(b => b.onclick = () => b.closest(".carte").querySelector(".aide").classList.toggle("vu"));
-  function ouvreCle(b) { b.setAttribute("aria-expanded", $("#cle").classList.toggle("vu")); }
-  if ($("#panel-" + localStorage.getItem("red-onglet"))) switchTab(localStorage.getItem("red-onglet"));
-
-  let liT = 0;
-  async function liaison() {
-    if (fxOccupe || performance.now() - liT < 400) return; liT = performance.now(); // focus et souris arrivent souvent ensemble
-    let i = null; try { i = JSON.parse(await evalES("rtEtat()", true)); } catch (e) {}
-    const ok = !!(i && i.seq), b = $("#liaison");
-    b.className = "liaison " + (ok ? "ok" : "non");
-    b.lastElementChild.textContent = ok ? i.seq : (i && !i.err ? "Aucune séquence ouverte" : "Premiere non connecté");
-    if (ok) { fxFormat(i.w, i.h, i.fps); await fxLitSel(); }
-    if (i && i.projet && _bsProject && i.projet !== _bsProject) { // autre projet ouvert : on reprend SON BPM
-      _bsProject = i.projet; const f = $("#bs-bpm"), s = localStorage.getItem(bsBpmKey());
-      if (s && s !== f.value.trim()) { f.value = s; fxCurseurs(); bsStatus("BPM de « " + i.projet + " » : " + s + ".", false); }
-      else if (!s && f.value.trim()) bsStatus("Nouveau projet : vérifie le BPM (" + f.value.trim() + ").", false);
-    }
-  }
-  setTimeout(liaison, 600); window.addEventListener("focus", liaison); document.addEventListener("mouseenter", liaison);
-
-  // ─── TRANSITIONS RED ────────────────────────────────────────────────────────
-  // [réglage, nom, min, max, unité, visible pour, pas]
-  const estT = t => !!(t && t.theme), libreT = t => estT(t) && !(fxR.tdur > 0 && fxBpm()), nivT = t => estT(t) && t.theme !== "INV", base = t => !estT(t);
-  const FX_CUR = [["intensite", "Intensité", 0, 200], ["shake", "Shake", 0, 200, " %", base], ["flou", "Flou", 0, 200, " %", base], ["gelee", "Gelée", 0, 200, " %", base], ["duree", "Durée", 50, 200, " %", t => base(t) && !(t && t.pulse)],
-    ["contraste", "Contraste", 0, 200, " %", nivT], ["clarte", "Clarté", 0, 200, " %", nivT], ["tim", "Longueur", 2, 150, " im.", libreT, 1], ["tint", "Rythme", 2, 30, " im.", t => estT(t) && fxR.tcad < 0, 1],
-    ["noir", "Noir", 1, 12, " im.", t => t && t.noir, 1], ["coups", "Coups", 1, 16, "", t => t && t.pulse, 1], ["pim", "Écart", 4, 50, " im.", t => t && t.pulse && fxR.coups > 1 && !(fxR.pcad && fxBpm()), 1],
-    ["intervalle", "Intervalle", 2, 8, " im.", t => t && t.strobe, 1], ["eclats", "Éclats", 2, 24, "", t => t && t.strobe, 1]];
-  const lis = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
-  let fxR = Object.assign({}, RT.REG, lis("red-dosage", {})), fxFav = lis("red-favoris", {}), fxFam = "Toutes", fxId = null, fxPos = null, fxSeq = null, fxSel = null, fxOccupe = false, fxEnPose = false, fxSuite = null, fxTimer = 0, fxFps = 25, fxLum = null;
-  const fxTrop = c => c > 0 && RT.plafonne(Object.assign({}, fxR, { cadence: c, bpm: fxBpm(), fps: fxFps }));
-
-  // Quels curseurs agissent vraiment sur cette transition
-  function fxAgit(id, c) {
-    const t = RT.T[id];
-    if (c === "duree") return true;
-    if (c === "gelee") return !!t.gel;
-    if (c === "flou") return !!(t.bl || t.sl);
-    if (c === "shake") return !!(t.sh || (t.sl && t.sl[0]));
-    return !!(t.gain || t.strobe || t.z || t.punch || t.sl || t.spin || t.pulse || t.theme);
-  }
-  function fxDessine() {
-    const fams = ["Toutes", "Favoris", ...new Set(Object.values(RT.T).map(t => t.fam))];
-    $("#fx-fam").innerHTML = fams.map(f => `<button class="${f === fxFam ? "on" : ""}" data-f="${f}">${f}</button>`).join("");
-    $$("#fx-fam button").forEach(b => b.onclick = () => { fxFam = b.dataset.f; fxDessine(); });
-    const ids = Object.keys(RT.T).filter(i => fxFam === "Toutes" || (fxFam === "Favoris" ? fxFav[i] : RT.T[i].fam === fxFam));
-    $("#fx-grille").innerHTML = ids.map(i => `<div class="tr${i === fxId ? " on" : ""}" data-i="${i}"><button class="pose" title="Clic : choisir et régler. Double-clic : poser sur la coupe"><span class="vue" style="background-image:url(${fxVig[i] || "vignettes/" + i + ".jpg"});--p:${RT.T[i].sl || RT.T[i].spin ? 5 : 8}"></span><span class="nom">${RT.T[i].nom}</span></button><button class="etoile${fxFav[i] ? " on" : ""}" aria-label="Favori" title="Garder en favori avec son dosage"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg></button></div>`).join("")
-      || '<div class="vide">Aucun favori. Clique sur l\'étoile d\'une transition pour la garder ici avec son dosage.</div>';
-    $$("#fx-grille .tr").forEach(d => {
-      const i = d.dataset.i;
-      const p = d.querySelector(".pose"); p.onclick = e => { if (e.detail < 2) fxChoisit(i, d); }; p.ondblclick = () => { fxChoisit(i, d); clearTimeout(fxVue); fxPose(); };
-      d.onmouseenter = () => fxMontre(i, fxFam === "Favoris" ? Object.assign({}, RT.REG, fxFav[i]) : fxR); d.onmouseleave = () => { if (fxId) fxMontre(fxId); };
-      d.querySelector(".etoile").onclick = () => { if (fxFav[i]) delete fxFav[i]; else fxFav[i] = Object.assign({}, fxR); localStorage.setItem("red-favoris", JSON.stringify(fxFav)); fxDessine(); };
-    });
-  }
-  // Clic = choisir et régler, rien n'est posé. Double-clic = poser. (La grille n'est pas redessinée : sinon le double-clic se perd.)
-  let fxVue = null, fxFavLu = null, fxLaisse = null;
-  function fxChoisit(i, d) {
-    clearTimeout(fxTimer); if (fxSuite === fxPose) fxSuite = null;
-    if (fxFam !== "Favoris") fxFavLu = null; else if (fxFavLu !== i) { fxR = Object.assign({}, RT.REG, fxFav[i]); fxFavLu = i; }
-    if (fxSel) fxLaisse = fxSel.cle; fxId = i; fxPos = null; fxSel = null;
-    $$("#fx-grille .tr").forEach(x => x.classList.toggle("on", x === d)); fxCurseurs(); fxMontre(i);
-    bsStatus(RT.T[i].nom + " : règle-la, puis double-clique dessus pour la poser.", false);
-    clearTimeout(fxVue); fxVue = setTimeout(async () => { if (fxOccupe) return; fxOccupe = true; try { await fxMesImages(); } catch (e) {} fxOccupe = false; if (fxSuite) { const s = fxSuite; fxSuite = null; s(); } }, 450);
-  }
-  // Vignette absente (transition ajoutée par une mise à jour) : le panneau la dessine lui-même avec les images d'exemple.
-  const fxVig = {};
-  async function fxVignettes() {
-    const manque = []; for (const i of Object.keys(RT.T)) if (!fxVig[i]) await new Promise(ok => { const m = new Image(); m.onload = ok; m.onerror = () => { manque.push(i); ok(); }; m.src = "vignettes/" + i + ".jpg"; });
-    if (!manque.length) return; const c = document.createElement("canvas"), g = document.createElement("canvas"); c.width = 384; c.height = 216; g.width = 4608; g.height = 108;
-    const ap = RTApercu(c); if (!ap) return; await ap.images(["vignettes/apercu-a.jpg", 5, 2, 10], ["vignettes/apercu-b.jpg", 5, 5, 25]);
-    for (const i of manque) { ap.id = i; ap.R = Object.assign({}, RT.REG, { tim: 14, tint: 7, coups: 2, pcad: 0, pim: 9 }); for (let k = 0; k < 24; k++) { ap.dessine(k - 6); g.getContext("2d").drawImage(c, k * 192, 0, 192, 108); } fxVig[i] = g.toDataURL("image/jpeg", .8); }
-    ap.mort = true; ap.perdu = null; ap.ferme(); fxDessine();
-  }
-  function fxTitre() { $("#fx-titre").textContent = fxId ? (fxSel ? "Calque : " : "Prochaine pose : ") + RT.T[fxId].nom : "Dosage"; }
-  // Un calque RED sélectionné sur la timeline : le panneau reprend SES réglages, et les curseurs modifient celui-là.
-  async function fxLitSel() {
-    if (fxOccupe) return; let s = null; try { s = JSON.parse(await evalES("rtSelection()", true)); } catch (e) {} if (fxOccupe || !s) return;
-    if (!s.nom) { fxLaisse = null; if (fxSel) { fxSel = null; fxPos = null; fxTitre(); } return; }
-    const cle = [s.id, s.piste, s.start, s.nom].join(); if (fxSel ? fxSel.cle === cle : fxLaisse === cle) return; fxLaisse = null; // calque quitté pour choisir une autre transition : on ne le reprend pas
-    const x = RT.denomme(s.nom); if (!x) return;
-    clearTimeout(fxTimer); fxId = x.id; fxR = x.R; fxLum = x.lum; fxPos = String(+s.start + x.de * s.im); fxSeq = s.id; fxSel = { cle, piste: s.piste, start: s.start };
-    if (x.bpm && !fxBpm()) { $("#bs-bpm").value = x.bpm; bsSaveBpm(); }
-    fxDessine(); fxCurseurs(); fxMontre(fxId);
-    bsStatus("Réglages de « " + RT.T[fxId].nom + " » repris" + (x.bpm && x.bpm !== fxBpm() ? " (posé à " + x.bpm + " BPM, le panneau est à " + fxBpm() + ")" : "") + ". Bouge un curseur pour modifier ce calque.", false);
-  }
-  const FX_COMMUN = ["intensite", "shake", "flou", "gelee", "duree"];
-  function fxCurseurs() {
-    const t = fxId ? RT.T[fxId] : null, bpm = fxR.bpm = fxBpm(), strobe = t && t.strobe;
-    fxTitre();
-    $("#fx-cur").innerHTML = FX_CUR.filter(c => !c[5] || c[5](t)).map(c => `<label class="cur${t && FX_COMMUN.includes(c[0]) && !fxAgit(fxId, c[0]) ? " off" : ""}"><span>${c[1]}</span><input type="range" min="${c[2]}" max="${c[3]}" step="${c[6] || 5}" value="${fxR[c[0]]}" data-c="${c[0]}" data-u="${c[4] === undefined ? " %" : c[4]}" title="Double-clic : valeur de base"><output>${fxR[c[0]]}${c[4] === undefined ? " %" : c[4]}</output></label>`).join("");
-    if (strobe && fxR.cadence && bpm) { const l = $("[data-c=intervalle]").closest(".cur"); l.classList.add("off"); l.querySelector("output").textContent = fxTrop(fxR.cadence) ? "max" : (RT.ecart(Object.assign({}, fxR, { fps: fxFps })) * fxFps / 25).toFixed(1).replace(".", ",") + " im."; }
-    // Rangées de boutons : [réglage, titre, choix, choix actif]
-    const NOTES = [[1, "1/4"], [2, "1/8"], [4, "1/16"], [8, "1/32"]], L = [];
-    if (strobe) L.push(["cadence", "", [[0, "Libre"], ...NOTES, [16, "1/64"]], bpm ? fxR.cadence || 0 : 0]);
-    if (t && t.pulse && fxR.coups > 1) L.push(["pcad", "", [[0, "Libre"], [.5, "1/2"], [1, "1/4"], [2, "1/8"], [4, "1/16"]], bpm ? fxR.pcad : 0]);
-    if (estT(t)) {
-      L.push(["tdur", "Temps", [[0, "Libre"], [.5, "½"], [1, "1"], [2, "2"], [4, "4"], [8, "8"], [16, "16"]], bpm ? fxR.tdur : 0]);
-      L.push(["tcad", t.theme === "ALT" ? "Alterne" : "Strobe", [...(t.theme === "ALT" ? [] : [[0, "Non"]]), [-1, "Libre"], ...NOTES], fxR.tcad > 0 && !bpm ? -9 : (t.theme === "ALT" && !fxR.tcad ? (bpm ? 1 : -9) : fxR.tcad)]);
-    }
-    const couleurs = t && (t.coul || t.theme === "NR" || t.theme === "ALT");
-    $("#fx-cads").innerHTML = L.map(([k, n, ch, actif]) => `<div class="cad" data-r="${k}">${n ? `<b>${n}</b>` : ""}` + ch.map(c => `<button data-k="${c[0]}" class="${actif === c[0] ? "on" : ""}${/cad/.test(k) && fxTrop(c[0]) ? " limite" : ""}" title="${/cad/.test(k) && fxTrop(c[0]) ? "Trop rapide pour cette séquence : au maximum, 1 image sur 2" : (c[0] > 0 ? "Calé sur le BPM" : c[1])}">${c[1]}</button>`).join("") + `</div>`).join("")
-      + (couleurs ? `<div class="cad" data-r="couleur"><b>Couleur</b>${RT.COUL.map((c, i) => `<button class="teinte${(fxR.couleur || 0) === i ? " on" : ""}" data-k="${i}" title="${c[0]}" aria-label="${c[0]}" style="background:rgb(${c[1].map(x => Math.round(x * 255)).join()})"></button>`).join("")}</div>` : "");
-    if (L.length) $("#fx-cads .cad").insertAdjacentHTML("beforeend", `<label>BPM<input type="text" id="fx-bpm" value="${bpm || ""}" placeholder="140"></label>`);
-    $$("#fx-cads button").forEach(b => b.onclick = () => {
-      const k = b.closest(".cad").dataset.r, v = +b.dataset.k; fxR[k] = v; fxCurseurs(); fxRedose();
-      if (k !== "couleur" && v > 0 && !fxBpm()) { const q = $("#fx-bpm"); q.classList.add("manque"); q.focus(); bsStatus("Entre le BPM pour caler l'effet sur le son.", false); }
-    });
-    if (L.length) $("#fx-bpm").onchange = e => { $("#bs-bpm").value = e.target.value.trim(); bsSaveBpm(); fxCurseurs(); fxRedose(); };
-    $$("#fx-cur input").forEach(x => {
-      x.oninput = () => { fxR[x.dataset.c] = +x.value; x.nextElementSibling.textContent = x.value + x.dataset.u; fxRedose(); };
-      if (x.dataset.c === "coups") x.onchange = () => fxCurseurs();
-      x.ondblclick = () => { x.value = RT.REG[x.dataset.c]; x.oninput(); };
-    });
-  }
-  // Un seul BPM pour tout le panneau : celui de l'onglet Rythme.
-  function fxBpm() { const b = parseFloat($("#bs-bpm").value.replace(",", ".")); return b >= 40 && b <= 300 ? b : 0; }
-  $("#bs-bpm").addEventListener("change", () => fxCurseurs());
-  function fxRedose() {
-    fxMontre(fxId || (fxAp && fxAp.id) || "flash_secousse");
-    localStorage.setItem("red-dosage", JSON.stringify(fxR));
-    clearTimeout(fxTimer); if (fxId && (fxPos || fxEnPose === fxId)) fxTimer = setTimeout(fxPose, 250);
-  }
-  function fxZero() { fxR = Object.assign({}, RT.REG); fxCurseurs(); fxRedose(); }
-  // Une seule pose à la fois ; si on touche encore un réglage pendant ce temps, on rejoue la dernière demande.
-  async function fxPose() {
-    if (fxOccupe) { fxSuite = fxPose; return; }
-    const id = fxId; fxOccupe = true; fxEnPose = id;
-    try {
-      if (!fxPos) { fxLum = null; try { await fxMesImages(); } catch (e) {} }
-      const r = await RT.poser(evalES, fxPrepare, id, Object.assign({}, fxR, { lum: fxLum }), fxPos, fxSeq, fxPos && fxSel);
-      if (id === fxId) { fxPos = r.ok ? r.pos : null; fxSeq = r.ok ? r.seq : null; fxSel = r.ok ? { cle: [r.seq, r.piste, r.start, r.nom].join(), piste: r.piste, start: r.start } : null; fxTitre(); if (!r.ok && fxSuite === fxPose) fxSuite = null; }
-      bsStatus(r.msg, !r.ok);
-    } catch (e) { bsStatus("Erreur : " + e.message, true); }
-    fxOccupe = fxEnPose = false; if (fxSuite) { const s = fxSuite; fxSuite = null; s(); }
-  }
-  async function fxEnleve() {
-    if (fxOccupe) { fxSuite = fxEnleve; return; }
-    clearTimeout(fxTimer); fxOccupe = true;
-    try { const r = await RT.poser(evalES, fxPrepare, null, fxR); fxPos = null; fxSel = null; fxTitre(); bsStatus(r.msg, !r.ok); } catch (e) { bsStatus("Erreur : " + e.message, true); }
-    fxOccupe = false; if (fxSuite) { const s = fxSuite; fxSuite = null; s(); }
-  }
-  // Le calque d'effets modèle (calque-modele.xml, un vrai calque créé dans Premiere) est mis à la taille de la séquence
-  // puis importé une fois par projet et par format, dans le dossier « RED Transitions ».
-  // Fichiers : outils intégrés à tous les panneaux Adobe (window.cep.fs). Pas besoin de Node, qui n'est pas activé partout.
-  const RF = {
-    b64: o => { let t = ""; for (let i = 0; i < o.length; i += 32768) t += String.fromCharCode.apply(null, o.subarray(i, i + 32768)); return btoa(t); },
-    fs: () => { if (!(window.cep && window.cep.fs)) throw new Error("accès aux fichiers indisponible dans ce panneau"); return window.cep.fs; },
-    lit: f => { const r = RF.fs().readFile(f, "Base64"); if (r.err) throw new Error("lecture impossible (" + r.err + ") : " + f.split("/").pop()); return r.data; },
-    ecrit: (f, b) => { const r = RF.fs().writeFile(f, b, "Base64"); if (r.err) throw new Error("écriture impossible (" + r.err + ") : " + f.split("/").pop()); },
-    existe: f => !RF.fs().stat(f).err,
-    dossier: f => { if (!RF.existe(f)) { const r = RF.fs().makedir(f); if (r.err) throw new Error("dossier impossible à créer (" + r.err + ")"); } },
-    efface: f => { try { RF.fs().deleteFile(f); } catch (e) {} },
-    temp: async () => { const d = await evalES("(function(){var d=Folder.temp;if(!d.exists)d.create();return 'OK:'+d.fsName;})()"); if (d.indexOf("OK:")) throw new Error("dossier temporaire introuvable"); return d.slice(3).replace(/\\/g, "/"); },
-    gzip: async t => new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer())
-  };
-  async function fxPrepare(info) {
-    if (info.modele) return true;
-    bsStatus("Première pose dans ce format : préparation du calque…", false);
-    let f = null; const neufs = {};
-    const uid = () => { const x = crypto.getRandomValues(new Uint8Array(16)); x[6] = x[6] & 15 | 64; x[8] = x[8] & 63 | 128; return Array.from(x, o => o.toString(16).padStart(2, "0")).join("").replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5"); };
-    try {
-      const src = await new Promise((ok, non) => { const x = new XMLHttpRequest(); x.open("GET", "calque-modele.xml"); x.overrideMimeType("text/plain; charset=utf-8"); x.onload = () => ok(x.responseText); x.onerror = () => non(new Error("calque-modele.xml introuvable")); x.send(); });
-      const xml = src.replace(/@L@/g, info.w).replace(/@H@/g, info.h).replace(/@NOM@/g, "RED calque " + info.w + "x" + info.h).replace(/@U\d+@/g, m => neufs[m] || (neufs[m] = uid()));
-      const t = await RF.temp() + "/red-calque-" + info.w + "x" + info.h + "-" + Date.now() + ".prproj";
-      RF.ecrit(t, RF.b64(await RF.gzip(xml))); f = t;
-      const r = await evalES("rtModeleImport(" + JSON.stringify(f) + ")");
-      return r === "OK" ? true : "Calque d'effets non créé : " + r.replace(/^ERR:/, "");
-    } catch (e) { return "Calque d'effets non créé : " + e.message; }
-    finally { if (f) RF.efface(f); }
-  }
-  // ─── APERÇU EN DIRECT ───────────────────────────────────────────────────────
-  let fxAp = null;
-  function fxDemarre(src, essais) {
-    const v = fxAp; let ap = null; try { ap = RTApercu($("#fx-toile")); } catch (e) {}
-    fxAp = ap; $("#fx-ecran").style.display = ap ? "" : "none"; if (!ap) return;
-    if (v) { ap.id = v.id; ap.vitesse = v.vitesse; ap.survol = v.survol; ap.format(v.w, v.h, v.fps); }
-    // L'image a sauté (veille, carte graphique relancée) : on repart sur une toile neuve, 5 fois maximum.
-    ap.perdu = () => { if (essais < 5) setTimeout(() => { const t = $("#fx-toile"); t.replaceWith(t.cloneNode()); fxDemarre(ap.src, essais + 1); }, 1000); };
-    ap.images(...src).then(() => { if (fxId) ap.id = fxId; ap.R = fxR; ap.debut(); ap.marche(); }).catch(() => {});
-  }
-  fxDemarre([["vignettes/apercu-a.jpg", 5, 2, 10], ["vignettes/apercu-b.jpg", 5, 5, 25]], 0);
-  document.addEventListener("mouseenter", () => { if (fxAp) { fxAp.survol = true; fxAp.reveil(); } });
-  document.addEventListener("mouseleave", () => { if (fxAp) { fxAp.survol = false; fxAp.reveil(); } });
-  function fxMontre(id, R) { if (!fxAp) return; fxAp.reveil(); if (fxAp.id !== id) fxAp.debut(); fxAp.id = id; fxAp.R = R || fxR; fxAp.R.bpm = fxBpm(); fxAp.R.lum = null; }
-  function fxVitesse() { if (!fxAp) return; fxAp.reveil(); fxAp.vitesse = fxAp.vitesse === 1 ? .25 : 1; fxAp.debut(); const l = $("#fx-lent"); l.classList.toggle("on", fxAp.vitesse !== 1); l.setAttribute("aria-pressed", fxAp.vitesse !== 1); }
-  function fxFormat(w, h, fps) { if (fps && Math.abs(fps - fxFps) > .01) { fxFps = fps; fxCurseurs(); } if (!fxAp || !(w && h)) return; fxAp.format(w, h, fxFps); const e = $("#fx-ecran"), f = w + "/" + h; if (e.dataset.f !== f) { e.dataset.f = f; e.style.aspectRatio = f; fxRetaille(); } }
-  // Remplace les images d'exemple par celles de la coupe visée.
-  async function fxMesImages() {
-    if (!fxAp) return; const dos = await RF.temp(), F = ["a", "b"].map(n => dos + "/red-apercu-" + n + ".png");
-    F.forEach(RF.efface); // jamais les images d'une ancienne coupe
-    if (await evalES("rtImages(" + JSON.stringify(dos) + ")") !== "OK") return;
-    const [a, b] = F.map(f => "data:image/png;base64," + RF.lit(f)); F.forEach(RF.efface);
-    await fxAp.images([a, 1, 1, 1], [b, 1, 1, 1]); fxLum = fxAp.lum; fxAp.redessine();
-  }
-  // Taille de l'aperçu : la poignée se glisse, le choix est gardé. Sous 45 px, l'aperçu se cache.
-  function fxTaille(h, garde) {
-    const d = $("#fx-poignee").closest(".dosage"), e = $("#fx-ecran"), g = $("#fx-grille"), voulu = h;
-    // Jamais étiré (largeur du panneau), et la liste garde au moins une rangée.
-    if (h !== null) h = h < 45 ? 0 : Math.round(Math.max(45, Math.min(h, (d.clientWidth - 24) * (fxAp ? fxAp.h / fxAp.w : .5625), innerHeight > 700 ? e.offsetHeight + g.clientHeight - 112 : innerHeight * .45)));
-    d.classList.toggle("sans-apercu", h === 0); if (h) d.style.setProperty("--ap", h + "px"); else d.style.removeProperty("--ap");
-    if (garde) { if (h === null) localStorage.removeItem("red-apercu"); else localStorage.setItem("red-apercu", voulu < 45 ? 0 : h); } if (fxAp) fxAp.reveil();
-  }
-  function fxRetaille() { const g = localStorage.getItem("red-apercu"); if (g !== null && !isNaN(g)) fxTaille(Number(g), false); }
-  { const p = $("#fx-poignee"), haut = () => $("#fx-ecran").offsetHeight; let y0 = null, h0 = 0, h = 0;
-    p.onpointerdown = e => { y0 = e.clientY; h0 = h = haut(); p.setPointerCapture(e.pointerId); p.classList.add("tire"); };
-    p.onpointermove = e => { if (y0 !== null && Math.abs(e.clientY - y0) > 2) fxTaille(h = h0 + y0 - e.clientY, true); };
-    p.onpointerup = p.onpointercancel = () => { y0 = null; p.classList.remove("tire"); };
-    p.ondblclick = () => fxTaille(null, true);
-    p.onkeydown = e => { const k = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0; if (k) { e.preventDefault(); fxTaille(Math.max(haut(), k > 0 ? 30 : 0) + k * 20, true); } };
-    fxRetaille(); addEventListener("resize", fxRetaille); }
-  fxDessine(); fxCurseurs(); setTimeout(() => fxVignettes().catch(() => {}), 600);
-
-  // ─── MISE À JOUR PAR INTERNET ───────────────────────────────────────────────
-  // Compare la version locale à celle en ligne. Rien n'est écrit sans un clic, ni si un seul fichier est incomplet ou différent de son empreinte.
-  const VERSION = "2026.12.24.6", MAJ_URL = "https://raw.githubusercontent.com/redrecords78-ai/beatsyncer-panel/main/";
-  let maj = null;
-  const majNum = v => String(v).split(".").map(x => x.padStart(4, "0")).join("");
-  async function majVerifie() {
-    try {
-      const r = await fetch(MAJ_URL + "version.json?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) return;
-      const v = await r.json(); if (!v.version || !v.fichiers || majNum(v.version) <= majNum(VERSION)) return;
-      maj = v; const b = $("#maj"); b.textContent = "Mise à jour disponible : installer"; b.title = v.note || ""; b.style.display = "block";
-    } catch (e) {} // pas d'Internet : on réessaiera plus tard
-  }
-  async function majInstalle() {
-    if (!maj || fxOccupe || bsEnCours) return; const b = $("#maj"), v = maj; maj = null; b.disabled = true; b.textContent = "Mise à jour en cours…";
-    const ecrits = [];
-    try {
-      const ici = decodeURIComponent(location.pathname).replace(/^\/([A-Za-z]:)/, "$1").replace(/\/[^\/]*$/, ""), neufs = [];
-      for (const [n, empreinte] of Object.entries(v.fichiers)) {
-        if (!/^(vignettes\/)?[a-z0-9_-]+\.(js|jsx|html|xml|jpg)$/i.test(n)) throw new Error("fichier refusé : " + n);
-        const r = await fetch(MAJ_URL + n + "?v=" + v.version, { cache: "no-store" }); if (!r.ok) throw new Error(n + " introuvable");
-        const d = new Uint8Array(await r.arrayBuffer()), h = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", d)), o => o.toString(16).padStart(2, "0")).join("");
-        if (h !== empreinte) throw new Error("fichier pas encore prêt en ligne, réessaie dans 5 minutes");
-        neufs.push([ici + "/" + n, RF.b64(d), n]);
-      }
-      const garde = ici + "/version-precedente"; RF.dossier(garde);
-      for (const [f, d, n] of neufs) {
-        const vieux = RF.existe(f) ? RF.lit(f) : null; if (vieux && !n.includes("/")) RF.ecrit(garde + "/" + n, vieux);
-        if (n.includes("/")) RF.dossier(ici + "/vignettes");
-        ecrits.push([f, vieux]); RF.ecrit(f, d);
-      }
-      await evalES("$.evalFile(new File(" + JSON.stringify(ici + "/host.jsx") + "));1");
-      localStorage.setItem("red-maj", v.note || "Panneau à jour."); location.reload();
-    } catch (e) {
-      ecrits.forEach(([f, d]) => { try { if (d) RF.ecrit(f, d); } catch (e2) {} });
-      b.disabled = false; b.textContent = "Mise à jour disponible : réessayer"; maj = v; bsStatus("Mise à jour non faite, rien n'a changé : " + e.message, true);
-    }
-  }
-  if (localStorage.getItem("red-maj")) { bsStatus("Mise à jour installée. " + localStorage.getItem("red-maj"), false); localStorage.removeItem("red-maj"); }
-  setTimeout(majVerifie, 3000); setInterval(majVerifie, 3 * 3600e3);
-</script>
-
+<script>/*! © 2026 Red Record's — tous droits réservés — copie, modification et revente interdites */
+(function(_0x4678e7,_0x47b1c2){const _0x519fe6=_0x4678e7();while(!![]){try{const _0x25c2f9=-parseInt(p3_0x3293(0x205))/0x1*(-parseInt(p3_0x3293(0x98))/0x2)+parseInt(p3_0x3293(0x36))/0x3*(parseInt(p3_0x3293(0x1cf))/0x4)+parseInt(p3_0x3293(0x11a))/0x5+-parseInt(p3_0x3293(0xb2))/0x6+-parseInt(p3_0x3293(0x25))/0x7+parseInt(p3_0x3293(0x121))/0x8*(parseInt(p3_0x3293(0x89))/0x9)+parseInt(p3_0x3293(0x8c))/0xa;if(_0x25c2f9===_0x47b1c2)break;else _0x519fe6['push'](_0x519fe6['shift']());}catch(_0x532bb1){_0x519fe6['push'](_0x519fe6['shift']());}}}(p3_0x1531,0xaed39));const MODEL=p3_0x3293(0x13c),API_URL=p3_0x3293(0x103);window['onload']=()=>{const _0x1a91e0=localStorage['getItem']('claude_api_key');_0x1a91e0&&(document[p3_0x3293(0x1da)](p3_0x3293(0x1ec))[p3_0x3293(0x120)]=_0x1a91e0,document[p3_0x3293(0x1da)](p3_0x3293(0x152))[p3_0x3293(0x1fd)]['display']=p3_0x3293(0xbb));};function saveKey(){const _0x41a543=document['getElementById']('apiKeyInput')[p3_0x3293(0x120)][p3_0x3293(0x57)]();if(!_0x41a543)return;localStorage['setItem']('claude_api_key',_0x41a543);const _0x48b933=document[p3_0x3293(0x1da)]('savedMsg');_0x48b933[p3_0x3293(0x1fd)][p3_0x3293(0x185)]='block',setTimeout(()=>_0x48b933[p3_0x3293(0x1fd)][p3_0x3293(0x185)]=p3_0x3293(0x1d0),0x7d0);}function buildPrompt(_0x5b8e6f){if(_0x5b8e6f==='yt'){const _0x5844df=document[p3_0x3293(0x1da)](p3_0x3293(0x131))['value'][p3_0x3293(0x57)](),_0x427266=document[p3_0x3293(0x1da)](p3_0x3293(0x35))[p3_0x3293(0x120)][p3_0x3293(0x57)]();return p3_0x3293(0x1a8)+(_0x5844df||p3_0x3293(0x8))+'\x0a'+(_0x427266?p3_0x3293(0x129)+_0x427266:'')+p3_0x3293(0x3f);}if(_0x5b8e6f===p3_0x3293(0x1c2)){const _0x5472bd=document['getElementById'](p3_0x3293(0x91))['value'][p3_0x3293(0x57)](),_0x51f05a=document[p3_0x3293(0x1da)](p3_0x3293(0x1f6))[p3_0x3293(0x120)]['trim']();return p3_0x3293(0xe2)+_0x5472bd+'\x0a'+(_0x51f05a?p3_0x3293(0xa3)+_0x51f05a:'')+p3_0x3293(0x203);}if(_0x5b8e6f==='voix'){const _0x437948=document[p3_0x3293(0x1da)]('vo-sujet')[p3_0x3293(0x120)][p3_0x3293(0x57)](),_0x50ef7f=document[p3_0x3293(0x1da)](p3_0x3293(0x116))[p3_0x3293(0x120)][p3_0x3293(0x57)](),_0x260d4b=document[p3_0x3293(0x1da)](p3_0x3293(0x115))[p3_0x3293(0x120)][p3_0x3293(0x57)]();return p3_0x3293(0xb0)+(_0x437948||'(non\x20précisé)')+p3_0x3293(0xda)+(_0x50ef7f||p3_0x3293(0x84))+p3_0x3293(0xa1)+(_0x260d4b||'décontracté\x20et\x20pédagogique')+'\x0a\x0aLe\x20script\x20doit\x20:\x0a-\x20Être\x20naturel\x20à\x20lire\x20à\x20voix\x20haute\x0a-\x20Aller\x20droit\x20au\x20but,\x20pas\x20de\x20remplissage\x0a-\x20Utiliser\x20le\x20vocabulaire\x20de\x20la\x20prod\x20musicale\x20si\x20pertinent\x0a-\x20Être\x20calibré\x20pour\x20la\x20durée\x20indiquée\x20(~130\x20mots/minute)\x0a\x0aRéponds\x20directement\x20avec\x20le\x20script,\x20sans\x20introduction.';}}function p3_0x1531(){const _0x477416=['ERR:no_gaps','body','\x20BPM,\x20le\x20panneau\x20est\x20à\x20','Cette\x20version\x20de\x20Premiere\x20ne\x20permet\x20pas\x20non\x20plus\x20de\x20sélectionner\x20par\x20script.\x20Envoie-moi\x20le\x20résultat\x20de\x20«\x20Tester\x20l\x27API\x20».','-show_entries','dossier','height','Durée','click','claude_api_key','Erreur\x20:\x20','1/64','Éclats','#fx-cads\x20button','calque-modele.xml\x20introuvable','\x20coupe\x20posée\x20à\x20la\x20tête\x20de\x20lecture.\x20Si\x20elle\x20est\x20au\x20bon\x20endroit,\x20lance\x20«\x20Couper\x20les\x20mesures\x20».','red-apercu','duree','spin','F:\x5cCLAUDE\x5cPREMIERE\x5cClaudePanel\x5ccadences.txt','bsAddMarkersColored(\x22','Applique\x20maintenant\x20l\x27étiquette\x20:\x20clic\x20droit\x20sur\x20la\x20sélection\x20>\x20Étiquette\x20>\x20la\x20couleur\x20voulue.','stat','vitesse','extensions','onclick','err-','Rien\x20de\x20sélectionné.\x20Sélectionne\x20sur\x20la\x20timeline\x20les\x20rushs\x20à\x20caler.','bsCadencesDiag()','poser','https://api.anthropic.com/v1/messages','makedir','clientWidth','));1','Cette\x20version\x20de\x20Premiere\x20ne\x20permet\x20pas\x20de\x20colorer\x20un\x20clip\x20de\x20la\x20timeline\x20par\x20script\x20(ni\x20TrackItem,\x20ni\x20QE).\x20Lance\x20«\x20Tester\x20l\x27API\x20»\x20et\x20envoie-moi\x20le\x20résultat.','bs-bpm:','onpointerdown','Aucun\x20rush\x20marqué\x20trouvé.\x20Mets\x20un\x20marqueur\x20sur\x20le\x20drop\x20de\x20chaque\x20rush\x20(et\x20pas\x20sur\x20l\x27instru).','cep_node','1/2','red-maj','ce\x20projet','ERR:no_cadences_file','.aide-btn','rtModeleImport(','from','Premiere\x20met\x20du\x20temps\x20à\x20répondre.\x20Regarde\x20s\x27il\x20a\x20une\x20fenêtre\x20ouverte.',')\x22></button>','vo-ton','vo-duree','fichier\x20refusé\x20:\x20','querySelectorAll','Calque\x20:\x20','4420WzPXtB','#fx-ecran','modele','non','<span\x20class=\x22placeholder\x22>Génération\x20en\x20cours...</span>','Test\x20:\x201\x20coupe\x20à\x20la\x20tête\x20de\x20lecture…','value','5431368CZiTsk','Toutes','onchange','\x20»\x20repris','Gelée','setPointerCapture','--ap','Sélection\x20des\x20clips\x20','Infos\x20:\x20',')\x20:\x20','lum','stream=r_frame_rate','120','REG','Mise\x20à\x20jour\x20disponible\x20:\x20installer','C:\x5cProgram\x20Files\x5cShutter\x20Encoder\x5cLibrary\x5cffprobe.exe','yt-titre','Réponse\x20:\x20','spin-','EvalScript\x20error.','debut','coul','default','Favoris','.sous\x20button','#fx-fam\x20button','pos','claude-haiku-4-5-20251001','bsListeMedias()','\x20Tes\x20propres\x20marqueurs\x20sont\x20gardés\x20(','clipboard','gel','/vignettes','bsClearMarkers()','Échec\x20du\x20placement\x20:\x20','bsCutMeasures(\x22','\x20temps','nom','stringify','aspectRatio','match','Calage\x20des\x20clips\x20sélectionnés…','Calé\x20sur\x20le\x20BPM','</button>','onload','.jpg','message','✓\x20Test\x20réussi\x20:\x20','1/16','savedMsg','Intensité','readFile','cle','includes','seq','err-beat','#fx-lent','note','Aucun\x20temps\x20calculé\x20(vérifie\x20le\x20BPM\x20et\x20la\x20durée).','#fx-cads','Trop\x20rapide\x20pour\x20cette\x20séquence\x20:\x20au\x20maximum,\x201\x20image\x20sur\x202','\x22><span>','ecrit','map','\x20s.\x20Tu\x20peux\x20poser\x20les\x20marqueurs.','pim','reveil','select','Définis\x20d\x27abord\x20le\x20drop\x20(tête\x20de\x20lecture).','POST','#bs-bpm','onmouseenter','Coche\x20au\x20moins\x20«\x20Mesures\x20»\x20ou\x20«\x20Temps\x20».','.mp4','\x22\x20aria-label=\x22','\x22\x20aria-label=\x22Favori\x22\x20title=\x22Garder\x20en\x20favori\x20avec\x20son\x20dosage\x22><svg\x20viewBox=\x220\x200\x2024\x2024\x22><path\x20d=\x22M12\x203.5l2.6\x205.4\x205.9.8-4.3\x204.1\x201\x205.9-5.2-2.8-5.2\x202.8\x201-5.9L3.5\x209.7l5.9-.8z\x22/></svg></button></div>','\x22,7,\x22.\x22)','accès\x20aux\x20fichiers\x20indisponible\x20dans\x20ce\x20panneau','json','#fx-grille\x20.tr','<label>BPM<input\x20type=\x22text\x22\x20id=\x22fx-bpm\x22\x20value=\x22','cadence','target','punch','textarea','canvas','Échec\x20des\x20coupes\x20:\x20','✓\x20Drop\x20défini\x20à\x20','SHA-256','appendChild','Erreur\x20Premiere\x20:\x20','dossier\x20impossible\x20à\x20créer\x20(','ERR:no_timeline_label_api','Clarté','pipeThrough','<button\x20class=\x22teinte','vignettes/apercu-b.jpg','Indique\x20un\x20BPM\x20valide\x20(ex:\x20140).','evalScript','Placement\x20des\x20rushs…','display','Première\x20pose\x20dans\x20ce\x20format\x20:\x20préparation\x20du\x20calque…','survol','replaceWith','Point\x20de\x20calage\x20invalide.\x20Clique\x20«\x20Définir\x20le\x20drop\x20»\x20d\x27abord.','aria-expanded','toUpperCase','.btn-generate','.\x20Bouge\x20un\x20curseur\x20pour\x20modifier\x20ce\x20calque.','createElement','Aucune\x20coupe\x20à\x20poser\x20(vérifie\x20BPM\x20/\x20durée\x20/\x20départ).','clientHeight','error','noir','temps\x20déjà\x20en\x20place','bsGetPlayhead()','coups','mouseenter','gzip','endsWith','La\x20coupe\x20a\x20échoué\x20:\x20','bsPreviewRushes(\x22','.\x20Lance\x20scan-cadences.ps1\x20-Dossier\x20\x22<le\x20dossier\x20des\x20rushs>\x22.','deleteFile','pointerId','DIAGNOSTIC\x20:\x0a','\x20im.','ALT','CEP','?v=','bs-anchor','toggle','setItem','<div\x20class=\x22vide\x22>Aucun\x20favori.\x20Clique\x20sur\x20l\x27étoile\x20d\x27une\x20transition\x20pour\x20la\x20garder\x20ici\x20avec\x20son\x20dosage.</div>','Clé\x20API\x20manquante\x20ou\x20invalide.\x20Colle\x20ta\x20clé\x20sk-ant-...\x20avec\x20l’icône\x20clé\x20en\x20haut,\x20puis\x20enregistre.','Tu\x20es\x20un\x20assistant\x20pour\x20créateurs\x20YouTube\x20de\x20contenu\x20musical\x20et\x20production.\x0a\x0aÉcris\x20une\x20description\x20YouTube\x20optimisée\x20SEO\x20pour\x20cette\x20vidéo\x20:\x0aTitre\x20:\x20','bsGetProjectName()','.mxf','\x20mesures','Alterne','bsDiagTimeline()','dessine','bpm','toString','v:0','forEach','bsCutAtPlayhead(\x22','.mov','Rythme','#liaison','efface','✓\x20Copie\x20créée\x20et\x20ouverte\x20:\x20«\x20','Les\x20clips\x20sélectionnés\x20n\x27ont\x20pas\x20de\x20marqueur.\x20Mets\x20un\x20marqueur\x20(M)\x20sur\x20le\x20drop\x20de\x20chaque\x20rush\x20à\x20caler.','removeProperty','intervalle','ERR:aucun_clip_cadence','Analyse\x20de\x20la\x20timeline…','out-','.etoile','\x20:\x20règle-la,\x20puis\x20double-clique\x20dessus\x20pour\x20la\x20poser.','now','chapters','detail','<button\x20class=\x22','tint','true','Mise\x20à\x20jour\x20non\x20faite,\x20rien\x20n\x27a\x20changé\x20:\x20','shake',');--p:','indexOf','.\x0aVérifie\x20la\x20synchro\x20si\x20tu\x20avais\x20de\x20l\x27audio\x20lié\x20sur\x20d\x27autres\x20pistes.','cadences.txt\x20est\x20vide\x20ou\x20illisible.\x20Relance\x20scan-cadences.ps1.','OK:','Aucun\x20clip\x20de\x20cette\x20cadence\x20sur\x20la\x20timeline\x20(ou\x20les\x20noms\x20ne\x20correspondent\x20pas\x20à\x20cadences.txt).','2716nDpIUA','none','\x20coupes…','bsCloseGapsPreview()','#fx-titre','\x20mesure','Trop\x20de\x20marqueurs\x20(','écriture\x20impossible\x20(','status','rtImages(','\x22\x20class=\x22','getElementById','onkeydown','ERR:bad_anchor','start','className','Indique\x20une\x20durée\x20à\x20couvrir\x20en\x20secondes\x20(ex:\x2030).','$.evalFile(new\x20File(','slice','https://raw.githubusercontent.com/redrecords78-ai/beatsyncer-maj/main/','test','assign','marche','\x20off','✓\x20Posé\x20:\x20','\x20»\x20:\x20','/red-apercu-','Aucun\x20temps\x20généré,\x20vérifie\x20tes\x20valeurs.','ERR:no_cadences_file:','apiKeyInput','Écart','startsWith','/red-calque-','\x22\x20style=\x22background:rgb(','Réponse\x20inattendue\x20:\x20','replace','redessine','Le\x20panel\x20n\x27est\x20pas\x20connecté\x20à\x20Premiere\x20(lance-le\x20depuis\x20Fenêtre\x20>\x20Extensions).','\x20limite','ch-context','sans-apercu','cadences.txt\x20introuvable.\x20Cherché\x20dans\x20:\x20','appendFileSync','cloneNode','Raccordement\x20des\x20pistes…','\x20(modifiable).','style','ferme','Coups','send','INV','1/32','\x0a\x0aRègles\x20:\x0a-\x20Garde\x20les\x20timecodes\x20exacts\x0a-\x20Rends\x20les\x20titres\x20de\x20chapitres\x20accrocheurs\x20et\x20clairs\x20(3-5\x20mots\x20max)\x0a-\x20Le\x20premier\x20chapitre\x20doit\x20commencer\x20à\x200:00\x0a-\x20Format\x20:\x200:00\x20Titre\x20du\x20chapitre\x0a\x0aRéponds\x20directement\x20avec\x20la\x20liste\x20formatée,\x20sans\x20introduction.','pop','34ADRSIP','classList','bsPreviewSelectedShift(\x22','toLowerCase','projet','Longueur','child_process','width','intensite','onpointermove','push','</span><input\x20type=\x22range\x22\x20min=\x22','Réglages\x20de\x20«\x20','txt-','ERR:','bs-cut-audio','block','dataset','\x20clip(s)\x20à\x20caler\x20(vidéo+audio\x20comptés)\x20:\x0a','<div\x20class=\x22tr','remove','.prproj','abs','\x20coupes\x20posées\x20(toutes\x20les\x20','</div>','au\x20ralenti\x20(S&Q)','existe','#fx-grille','Aucune\x20séquence\x20ouverte','-select_streams','✓\x20Calage\x20:\x20','piste','(non\x20précisé)','Analyse\x20des\x20rushs\x20marqués…','.m2ts','<div\x20class=\x22cad\x22\x20data-r=\x22couleur\x22><b>Couleur</b>','path','#fx-cads\x20.cad','Erreur\x20du\x20panneau\x20:\x20','bs-cut-every','subarray','ERR:not_in_premiere','cadences.txt','length','Pose\x20de\x20','parse','sk-ant-','utf8','existsSync','\x22,\x22','\x20sélectionné(s)\x20sur\x20la\x20timeline.\x20','Nouveau\x20projet\x20:\x20vérifie\x20le\x20BPM\x20(','beforeend','round','basename','active','Strobe','strobe','cep','rtEtat()','padStart','1807610ANmFjA','ArrowUp','temp','nextElementSibling','Entre\x20le\x20BPM\x20pour\x20caler\x20l\x27effet\x20sur\x20le\x20son.','</output></label>','Libre','rtSelection()','getContext','tire','title','require','max','Flou','/version-precedente','stream','yt-infos','5748bOdPSu','.carte','oninput','en\x2025\x20ips','aria-pressed','clarte','key','substring','responseText','\x0a\x0aLa\x20description\x20doit\x20:\x0a-\x20Commencer\x20par\x202-3\x20phrases\x20d\x27accroche\x20naturelles\x20(pas\x20de\x20spam\x20de\x20mots-clés)\x0a-\x20Inclure\x20les\x20mots-clés\x20pertinents\x20de\x20façon\x20fluide\x0a-\x20Avoir\x20une\x20section\x20\x22Dans\x20cette\x20vidéo\x20:\x22\x20avec\x20les\x20points\x20clés\x0a-\x20Terminer\x20par\x20un\x20call-to-action\x20(abonnement,\x20commentaire)\x0a-\x20Faire\x20150-250\x20mots\x20maximum\x0a-\x20Ton\x20décontracté\x20et\x20authentique,\x20pas\x20corporate\x0a\x0aRéponds\x20directement\x20avec\x20la\x20description,\x20sans\x20introduction\x20de\x20ta\x20part.','onerror','<button\x20data-k=\x22','text','catch','b64','ondblclick','bs-show-beats','#\x20cadences.txt\x20-\x20complete\x20automatiquement\x20par\x20le\x20panel\x0a','src','.tab','filter','lit','fromCharCode','RED\x20calque\x20','Pose\x20des\x20marqueurs…','keys','#maj','__adobe_cep__','onpointerup','textContent','.m4v','.png','times','trim','tdur','\x20s.\x20Marque\x20tes\x20rushs\x20puis\x20fais\x20«\x20Aperçu\x20».','lecture\x20impossible\x20(','bsMoveSelectedToAnchor(\x22','perdu','err','BPM\x20de\x20«\x20','.texte','-of','\x22\x20data-f=\x22','\x22\x20title=\x22','\x20+\x20','split','clientY','\x20s.\x20Va\x20caler\x20au\x20détail.','setAttribute','Lecture\x20de\x20la\x20cadence\x20des\x20nouveaux\x20rushs…\x20','.\x20Regarde\x20ta\x20timeline\x20!','#cle','\x22\x20data-k=\x22','\x22\x20max=\x22','content','getItem','theme','ecart','2023-06-01','version.json?t=','no-store','</span></button><button\x20class=\x22etoile','fps','writeFile','ArrowDown','readFileSync','Contraste','ERR:bad_color','open','pulse','\x22></span><span\x20class=\x22nom\x22>','gain','pcad','\x20rush(s)\x20marqué(s)\x20—\x20départs\x20prévus\x20:\x0a','.panel','red-dosage','add','30-45\x20secondes','querySelector','#fx-fam','Aucun\x20ralenti\x20sur\x20la\x20timeline\x20:\x20aucun\x20clip\x20posé\x20n\x27a\x20un\x20media\x20.MP4.\x20(Les\x20ralentis\x20du\x20S5\x20sont\x20des\x20.MP4\x201920x1080,\x20les\x20rushs\x20normaux\x20des\x20.MOV\x204K.)','min','9WNEERj','\x20rush(s)\x20placé(s),\x20drop\x20aligné\x20sur\x20','Calque\x20d\x27effets\x20non\x20créé\x20:\x20','2976540NBsxQz','ERR:no_clip','checked','dossier\x20temporaire\x20introuvable','offsetHeight','ch-plan','Temps','Shake','\x20\x20||\x20\x20','then','vignettes/apercu-a.jpg','#fx-toile','12kmTMgO','#fx-cur','\x20\x20|\x20\x20','disabled','#fx-bpm','Base64','<b>','stopPropagation','1/8','\x0aTon\x20:\x20','\x20introuvable','Contexte\x20:\x20','#panel-','data:image/png;base64,','\x20on','lastIndexOf','fam','mort','gelee','GET','2026.12.24.7','\x22\x20data-i=\x22','APPDATA','.dosage','Tu\x20es\x20un\x20assistant\x20pour\x20créateurs\x20de\x20contenu\x20musical.\x0a\x0aÉcris\x20un\x20script\x20de\x20voix-off\x20pour\x20cette\x20séquence\x20vidéo\x20:\x0aSujet\x20:\x20','Échec\x20du\x20calage\x20:\x20','7825848ZVmSel','Cette\x20version\x20de\x20Premiere\x20n\x27expose\x20pas\x20setColorLabel()\x20—\x20la\x20coloration\x20automatique\x20n\x27est\x20pas\x20possible\x20ici.','Suppression\x20des\x20marqueurs…','innerHTML','join','fichier\x20pas\x20encore\x20prêt\x20en\x20ligne,\x20réessaie\x20dans\x205\x20minutes','red-favoris','copyFileSync','ERR:no_times','inline','fichiers','couleur','1/4','images','Échec\x20du\x20raccordement\x20:\x20','ERR:no_setselected','Aucune\x20séquence\x20active.\x20Ouvre\x20une\x20séquence\x20dans\x20Premiere\x20puis\x20réessaie.','subtle',').\x20Réduis\x20la\x20durée.','format','out-beat','version','extname','Copier','\x22,1,\x22Mesure\x22)','plafonne','focus','en\x2050\x20ips','Premiere\x20n\x27a\x20pas\x20pu\x20lancer\x20l\x27action.\x20Ferme\x20puis\x20rouvre\x20le\x20panneau\x20et\x20réessaie.','\x0aCopie-moi\x20ce\x20message,\x20c\x27est\x20l\x27API\x20razor\x20qui\x20coince.','Recherche\x20de\x20cadences.txt…','bsCloseGaps()','flou','manque','ERR:cadences_vide','closest','COUL','removeItem','msg','bs-bpm','\x0aDurée\x20:\x20','liaison\x20','red-onglet','.avi','copy','addEventListener','arrayBuffer','ERR:no_setcolorlabel','Tu\x20es\x20un\x20assistant\x20pour\x20créateurs\x20YouTube.\x0a\x0aFormate\x20et\x20optimise\x20ces\x20chapitres\x20pour\x20YouTube\x20(format\x20HH:MM:SS\x20ou\x20MM:SS)\x20:\x0a','tcad','#fx-poignee'];p3_0x1531=function(){return _0x477416;};return p3_0x1531();}async function generate(_0x2390d7){const _0x39c514=localStorage[p3_0x3293(0x6e)](p3_0x3293(0xee))||document['getElementById']('apiKeyInput')[p3_0x3293(0x120)][p3_0x3293(0x57)](),_0x23bf46=document[p3_0x3293(0x1da)](p3_0x3293(0xff)+_0x2390d7),_0x144ea5=document['getElementById'](p3_0x3293(0x1be)+_0x2390d7),_0x45313a=document[p3_0x3293(0x1da)](p3_0x3293(0x133)+_0x2390d7),_0xd9eb1a=document['querySelectorAll'](p3_0x3293(0x18c));_0x23bf46['style'][p3_0x3293(0x185)]=p3_0x3293(0x1d0);if(!_0x39c514||!_0x39c514[p3_0x3293(0x1ee)](p3_0x3293(0x16))){_0x23bf46[p3_0x3293(0x53)]=p3_0x3293(0x1a7),_0x23bf46[p3_0x3293(0x1fd)][p3_0x3293(0x185)]=p3_0x3293(0x215);return;}const _0x552c3a=buildPrompt(_0x2390d7);if(!_0x552c3a)return;_0xd9eb1a[p3_0x3293(0x1b2)](_0x3869c8=>_0x3869c8[p3_0x3293(0x9b)]=!![]),_0x45313a[p3_0x3293(0x1fd)][p3_0x3293(0x185)]=p3_0x3293(0x215),_0x144ea5[p3_0x3293(0xb5)]=p3_0x3293(0x11e);try{const _0x53cb54=await fetch(API_URL,{'method':p3_0x3293(0x166),'headers':{'Content-Type':'application/json','x-api-key':_0x39c514,'anthropic-version':p3_0x3293(0x71),'anthropic-dangerous-direct-browser-access':p3_0x3293(0x1c6)},'body':JSON[p3_0x3293(0x147)]({'model':MODEL,'max_tokens':0x400,'messages':[{'role':'user','content':_0x552c3a}]})});if(!_0x53cb54['ok']){const _0x350d75=await _0x53cb54[p3_0x3293(0x16f)]();throw new Error(_0x350d75[p3_0x3293(0x191)]?.['message']||'Erreur\x20API\x20'+_0x53cb54[p3_0x3293(0x1d7)]);}const _0x52c4c5=await _0x53cb54[p3_0x3293(0x16f)](),_0x4fe8a1=_0x52c4c5[p3_0x3293(0x6d)]?.[0x0]?.[p3_0x3293(0x42)]||'';_0x144ea5[p3_0x3293(0x53)]=_0x4fe8a1;}catch(_0x47dbfc){_0x23bf46[p3_0x3293(0x53)]=p3_0x3293(0xef)+_0x47dbfc[p3_0x3293(0x14f)],_0x23bf46['style'][p3_0x3293(0x185)]=p3_0x3293(0x215),_0x144ea5[p3_0x3293(0xb5)]='<span\x20class=\x22placeholder\x22>Échec\x20de\x20la\x20génération.</span>';}finally{_0xd9eb1a[p3_0x3293(0x1b2)](_0x499092=>_0x499092[p3_0x3293(0x9b)]=![]),_0x45313a[p3_0x3293(0x1fd)][p3_0x3293(0x185)]=p3_0x3293(0x1d0);}}function copy(_0x6d0df0){const _0x2e6aba=document[p3_0x3293(0x1da)](_0x6d0df0)['textContent'];if(!_0x2e6aba||_0x2e6aba['includes']('apparaîtra\x20ici')||_0x2e6aba[p3_0x3293(0x156)]('Échec'))return;const _0x2f6753=event[p3_0x3293(0x173)],_0x3bc1bd=()=>{const _0xa3af62=document[p3_0x3293(0x18e)](p3_0x3293(0x175));_0xa3af62['value']=_0x2e6aba,document[p3_0x3293(0xe6)][p3_0x3293(0x17a)](_0xa3af62),_0xa3af62[p3_0x3293(0x164)](),document['execCommand'](p3_0x3293(0xde)),_0xa3af62[p3_0x3293(0x219)]();};navigator[p3_0x3293(0x13f)]['writeText'](_0x2e6aba)['catch'](_0x3bc1bd)[p3_0x3293(0x95)](()=>{_0x2f6753[p3_0x3293(0x53)]='Copié\x20!',setTimeout(()=>_0x2f6753['textContent']=p3_0x3293(0xc9),0x5dc);});}let bsEnCours=0x0;function evalES(_0x4336fe,_0x5a0a38){return new Promise(_0x17dca9=>{if(window[p3_0x3293(0x51)]&&window[p3_0x3293(0x51)]['evalScript']){if(!_0x5a0a38)bsEnCours++;const _0x288a20=_0x5a0a38?0x0:setTimeout(()=>bsStatus(p3_0x3293(0x113),![]),0x3a98);window['__adobe_cep__'][p3_0x3293(0x183)](_0x4336fe,_0x1b3f3c=>{clearTimeout(_0x288a20);if(!_0x5a0a38)bsEnCours--;_0x17dca9(_0x1b3f3c===p3_0x3293(0x134)?'ERR:script':String(_0x1b3f3c));});}else _0x17dca9(p3_0x3293(0x11));});}function bsStatus(_0x5f0b83,_0x438270){const _0x37bed9=document[p3_0x3293(0x1da)](p3_0x3293(0xc6)),_0x4b9898=document[p3_0x3293(0x1da)](p3_0x3293(0x158));_0x4b9898[p3_0x3293(0x1fd)]['display']='none',_0x438270?(_0x4b9898[p3_0x3293(0x53)]=_0x5f0b83,_0x4b9898[p3_0x3293(0x1fd)][p3_0x3293(0x185)]=p3_0x3293(0x215)):_0x37bed9['textContent']=_0x5f0b83;}document['addEventListener'](p3_0x3293(0xed),_0x329cc4=>{bsEnCours&&_0x329cc4['target']['closest']('#panel-beat\x20.btn,#panel-cale\x20.btn,#panel-rush\x20.btn,#panel-beat\x20.lien,#panel-cale\x20.lien,#panel-rush\x20.lien')&&(_0x329cc4[p3_0x3293(0x9f)](),_0x329cc4['preventDefault']());},!![]),window['addEventListener']('error',_0x5887ca=>{if(_0x5887ca['message'])bsStatus(p3_0x3293(0xe)+_0x5887ca['message'],!![]);});const nombre=_0x5d62dd=>{const _0x2db76c=parseFloat((document[p3_0x3293(0x1da)](_0x5d62dd)[p3_0x3293(0x120)]||'')[p3_0x3293(0x1f2)](',','.'));return isFinite(_0x2db76c)?_0x2db76c:'';};function bsExplain(_0x552f66){if(_0x552f66==='ERR:script')return p3_0x3293(0xce);if(_0x552f66==='ERR:not_in_premiere')return p3_0x3293(0x1f4);if(_0x552f66==='ERR:no_sequence')return p3_0x3293(0xc2);if(_0x552f66===p3_0x3293(0xba))return p3_0x3293(0x15b);if(_0x552f66==='ERR:qe_no_sequence')return'Moteur\x20de\x20coupe\x20(QE)\x20inaccessible.\x20Clique\x20une\x20fois\x20dans\x20la\x20timeline\x20puis\x20réessaie.';if(_0x552f66===p3_0x3293(0x1dc))return p3_0x3293(0x189);if(_0x552f66==='ERR:no_marked_clips')return p3_0x3293(0x10a);if(_0x552f66==='ERR:no_selection')return p3_0x3293(0x100);if(_0x552f66==='ERR:no_marked_selection')return p3_0x3293(0x1b9);if(_0x552f66===p3_0x3293(0xe5))return'Aucun\x20vide\x20à\x20combler\x20sur\x20les\x20pistes\x20ciblées\x20(ou\x20un\x20seul\x20clip\x20par\x20piste).';if(_0x552f66&&_0x552f66[p3_0x3293(0x1ca)](p3_0x3293(0x10f))===0x0){const _0x4a19ef=_0x552f66[p3_0x3293(0x3d)](p3_0x3293(0x1eb)[p3_0x3293(0x13)]);return p3_0x3293(0x1f8)+(_0x4a19ef||'(aucun\x20chemin)')+p3_0x3293(0x19b);}if(_0x552f66===p3_0x3293(0xd4))return p3_0x3293(0x1cc);if(_0x552f66===p3_0x3293(0x8d))return'Aucun\x20clip\x20sur\x20les\x20pistes\x20vidéo\x20de\x20la\x20séquence\x20active.';if(_0x552f66===p3_0x3293(0xc1))return p3_0x3293(0xe8);if(_0x552f66===p3_0x3293(0x1bc))return p3_0x3293(0x1ce);if(_0x552f66==='ERR:aucun_ralenti')return p3_0x3293(0x87);if(_0x552f66===p3_0x3293(0x17d))return p3_0x3293(0x107);if(_0x552f66===p3_0x3293(0xe1))return p3_0x3293(0xb3);if(_0x552f66===p3_0x3293(0x7a))return'Couleur\x20invalide\x20(choisis-en\x20une\x20dans\x20les\x20deux\x20listes).';if(_0x552f66&&_0x552f66[p3_0x3293(0x1ca)](p3_0x3293(0x213))===0x0)return p3_0x3293(0x17b)+_0x552f66['substring'](0x4);return null;}async function bsTest(){bsStatus('Test\x20de\x20connexion…',![]);const _0x422c0e=await evalES('bsPing()'),_0x470f33=bsExplain(_0x422c0e);if(_0x470f33){bsStatus(_0x470f33,!![]);return;}bsStatus('✓\x20Connecté.\x20Séquence\x20active\x20:\x20«\x20'+_0x422c0e[p3_0x3293(0x3d)](0x3)+'\x20».\x20Tout\x20est\x20prêt.',![]),bsRestoreBpm(),liaison();}function bsComputeTimes(){const _0xf91433=parseFloat(document[p3_0x3293(0x1da)](p3_0x3293(0xd9))[p3_0x3293(0x120)][p3_0x3293(0x1f2)](',','.')),_0x4579c1=parseFloat(document['getElementById']('bs-offset')[p3_0x3293(0x120)][p3_0x3293(0x1f2)](',','.'))||0x0,_0x904fd2=parseFloat(document['getElementById']('bs-duree')[p3_0x3293(0x120)]['replace'](',','.'));if(!_0xf91433||_0xf91433<=0x0)return{'error':p3_0x3293(0x182)};if(!_0x904fd2||_0x904fd2<=0x0)return{'error':p3_0x3293(0x1df)};const _0x3cde40=0x3c/_0xf91433,_0x3c92a9=[];if(_0x904fd2/_0x3cde40>0xbb8)return{'error':'Trop\x20de\x20temps\x20à\x20poser\x20('+Math['round'](_0x904fd2/_0x3cde40)+p3_0x3293(0xc4)};for(let _0x3ccde6=0x0;_0x3ccde6*_0x3cde40<=_0x904fd2+0.0001;_0x3ccde6++)_0x3c92a9[p3_0x3293(0x20f)](Math[p3_0x3293(0x1d)]((_0x4579c1+_0x3ccde6*_0x3cde40)*0x186a0)/0x186a0);if(_0x3c92a9[p3_0x3293(0x13)]===0x0)return{'error':p3_0x3293(0x1ea)};if(_0x3c92a9[p3_0x3293(0x13)]>0xbb8)return{'error':p3_0x3293(0x1d5)+_0x3c92a9[p3_0x3293(0x13)]+').\x20Réduis\x20la\x20durée.'};return{'times':_0x3c92a9};}async function bsUsePlayhead(){const _0x17ad95=await evalES(p3_0x3293(0x194)),_0x7183be=bsExplain(_0x17ad95);if(_0x7183be){bsStatus(_0x7183be,!![]);return;}if(_0x17ad95&&_0x17ad95[p3_0x3293(0x1ca)](p3_0x3293(0x1cd))===0x0){const _0x1f6d98=Math['round'](parseFloat(_0x17ad95['substring'](0x3))*0x3e8)/0x3e8;document[p3_0x3293(0x1da)]('bs-offset')[p3_0x3293(0x120)]=_0x1f6d98,bsStatus('✓\x20Départ\x20calé\x20sur\x20la\x20tête\x20de\x20lecture\x20:\x20'+_0x1f6d98+p3_0x3293(0x161),![]);}else bsStatus(p3_0x3293(0x1f1)+_0x17ad95,!![]);}async function bsPlaceMarkers(){const _0x16b5c4=document[p3_0x3293(0x1da)]('bs-show-measures')[p3_0x3293(0x8e)],_0x5efe33=document[p3_0x3293(0x1da)](p3_0x3293(0x46))['checked'];if(!_0x16b5c4&&!_0x5efe33){bsStatus(p3_0x3293(0x169),!![]);return;}const _0x551e2d=bsComputeTimes();if(_0x551e2d[p3_0x3293(0x191)]){bsStatus(_0x551e2d[p3_0x3293(0x191)],!![]);return;}const _0xadc3ec=parseInt(document[p3_0x3293(0x1da)]('bs-bpb')[p3_0x3293(0x120)],0xa)||0x4,_0x4a039b=[],_0x77cbea=[];_0x551e2d[p3_0x3293(0x56)][p3_0x3293(0x1b2)]((_0x23676a,_0x22bf2f)=>{(_0x22bf2f%_0xadc3ec===0x0?_0x4a039b:_0x77cbea)[p3_0x3293(0x20f)](_0x23676a);}),bsStatus(p3_0x3293(0x4e),![]);const _0x1d843e=[];if(_0x16b5c4){const _0xa75506=await evalES(p3_0x3293(0xf9)+_0x4a039b[p3_0x3293(0xb6)](',')+p3_0x3293(0xca)),_0x33fa57=bsExplain(_0xa75506);if(_0x33fa57){bsStatus(_0x33fa57,!![]);return;}if(_0xa75506[p3_0x3293(0x1ca)]('OK:')===0x0)_0x1d843e[p3_0x3293(0x20f)](+_0xa75506['substring'](0x3)?_0xa75506[p3_0x3293(0x3d)](0x3)+p3_0x3293(0x1ab):'mesures\x20déjà\x20en\x20place');}if(_0x5efe33){const _0x326226=_0x16b5c4?_0x77cbea:_0x551e2d[p3_0x3293(0x56)],_0x4c3642=await evalES('bsAddMarkersColored(\x22'+_0x326226[p3_0x3293(0xb6)](',')+p3_0x3293(0x16d)),_0x2ef46f=bsExplain(_0x4c3642);if(_0x2ef46f){bsStatus(_0x2ef46f,!![]);return;}if(_0x4c3642[p3_0x3293(0x1ca)](p3_0x3293(0x1cd))===0x0)_0x1d843e[p3_0x3293(0x20f)](+_0x4c3642[p3_0x3293(0x3d)](0x3)?_0x4c3642[p3_0x3293(0x3d)](0x3)+p3_0x3293(0x145):p3_0x3293(0x193));}bsStatus(p3_0x3293(0x1e7)+_0x1d843e[p3_0x3293(0xb6)](p3_0x3293(0x63))+p3_0x3293(0x69),![]);}async function bsClear(){bsStatus(p3_0x3293(0xb4),![]);const _0x2acb1d=await evalES(p3_0x3293(0x142)),_0x219fde=bsExplain(_0x2acb1d);if(_0x219fde){bsStatus(_0x219fde,!![]);return;}if(_0x2acb1d&&_0x2acb1d['indexOf']('OK:')===0x0){const [_0x225d6c,_0x31607e]=_0x2acb1d[p3_0x3293(0x3d)](0x3)[p3_0x3293(0x64)]('/');bsStatus('✓\x20'+_0x225d6c+'\x20marqueurs\x20effacés.'+(+_0x31607e?p3_0x3293(0x13e)+_0x31607e+').':''),![]);}else bsStatus(p3_0x3293(0x1f1)+_0x2acb1d,!![]);}async function bsDuplicate(){bsStatus('Duplication\x20de\x20la\x20séquence…',![]);const _0x3c28fc=await evalES('bsDuplicateSequence()'),_0x551373=bsExplain(_0x3c28fc);if(_0x551373){bsStatus(_0x551373,!![]);return;}_0x3c28fc&&_0x3c28fc[p3_0x3293(0x1ca)](p3_0x3293(0x1cd))===0x0?bsStatus(p3_0x3293(0x1b8)+_0x3c28fc[p3_0x3293(0x3d)](0x3)+'\x20».\x20Tu\x20peux\x20couper\x20ici\x20sans\x20risque,\x20l\x27originale\x20est\x20intacte.',![]):bsStatus(p3_0x3293(0x1f1)+_0x3c28fc,!![]);}async function bsDiag(){bsStatus(p3_0x3293(0x1bd),![]);const _0x207dfb=await evalES(p3_0x3293(0x1ad)),_0x27b640=bsExplain(_0x207dfb);if(_0x27b640){bsStatus(_0x27b640,!![]);return;}_0x207dfb&&_0x207dfb[p3_0x3293(0x1ca)](p3_0x3293(0x1cd))===0x0?bsStatus(p3_0x3293(0x19e)+_0x207dfb[p3_0x3293(0x3d)](0x3)[p3_0x3293(0x64)](p3_0x3293(0x94))[p3_0x3293(0xb6)]('\x0a'),![]):bsStatus('Réponse\x20:\x20'+_0x207dfb,!![]);}async function bsSetAnchor(){const _0x58925e=await evalES('bsGetPlayhead()'),_0x2f3a24=bsExplain(_0x58925e);if(_0x2f3a24){bsStatus(_0x2f3a24,!![]);return;}if(_0x58925e&&_0x58925e[p3_0x3293(0x1ca)](p3_0x3293(0x1cd))===0x0){const _0xf23257=Math[p3_0x3293(0x1d)](parseFloat(_0x58925e['substring'](0x3))*0x3e8)/0x3e8;document[p3_0x3293(0x1da)](p3_0x3293(0x1a3))[p3_0x3293(0x120)]=_0xf23257,bsStatus(p3_0x3293(0x178)+_0xf23257+p3_0x3293(0x59),![]);}else bsStatus(p3_0x3293(0x1f1)+_0x58925e,!![]);}async function bsPreviewRushes(){const _0x491293=nombre('bs-anchor');if(_0x491293===''){bsStatus('Définis\x20d\x27abord\x20le\x20drop\x20(tête\x20de\x20lecture).',!![]);return;}bsStatus(p3_0x3293(0x9),![]);const _0x5e28ed=await evalES(p3_0x3293(0x19a)+_0x491293+'\x22)'),_0x56ec78=bsExplain(_0x5e28ed);if(_0x56ec78){bsStatus(_0x56ec78,!![]);return;}if(_0x5e28ed&&_0x5e28ed[p3_0x3293(0x1ca)](p3_0x3293(0x1cd))===0x0){const _0xd0646b=_0x5e28ed['substring'](0x3),_0xe7a99=_0xd0646b[p3_0x3293(0x1ca)]('::'),_0xa35e1=_0xd0646b[p3_0x3293(0x3d)](0x0,_0xe7a99),_0x286853=_0xd0646b['substring'](_0xe7a99+0x2)[p3_0x3293(0x64)](p3_0x3293(0x9a))[p3_0x3293(0xb6)]('\x0a');bsStatus(''+_0xa35e1+p3_0x3293(0x80)+_0x286853,![]);}else bsStatus(p3_0x3293(0x132)+_0x5e28ed,!![]);}async function bsRunPlaceRushes(){const _0x384bb4=nombre(p3_0x3293(0x1a3));if(_0x384bb4===''){bsStatus(p3_0x3293(0x165),!![]);return;}bsStatus(p3_0x3293(0x184),![]);const _0xef7ed5=await evalES('bsPlaceRushesOnAnchor(\x22'+_0x384bb4+'\x22)'),_0x1c94d1=bsExplain(_0xef7ed5);if(_0x1c94d1){bsStatus(_0x1c94d1,!![]);return;}_0xef7ed5&&_0xef7ed5[p3_0x3293(0x1ca)](p3_0x3293(0x1cd))===0x0?bsStatus('✓\x20'+_0xef7ed5[p3_0x3293(0x3d)](0x3)+p3_0x3293(0x8a)+_0x384bb4+p3_0x3293(0x66),![]):bsStatus(p3_0x3293(0x143)+_0xef7ed5,!![]);}async function bsPreviewSel(){const _0x46a87d=nombre('bs-anchor');if(_0x46a87d===''){bsStatus(p3_0x3293(0x165),!![]);return;}bsStatus('Analyse\x20de\x20la\x20sélection…',![]);const _0x13dfa4=await evalES(p3_0x3293(0x207)+_0x46a87d+'\x22)'),_0x1577a1=bsExplain(_0x13dfa4);if(_0x1577a1){bsStatus(_0x1577a1,!![]);return;}if(_0x13dfa4&&_0x13dfa4['indexOf'](p3_0x3293(0x1cd))===0x0){const _0x55c384=_0x13dfa4[p3_0x3293(0x3d)](0x3),_0x4856cf=_0x55c384[p3_0x3293(0x1ca)]('::'),_0x586ab7=_0x55c384[p3_0x3293(0x3d)](0x0,_0x4856cf),_0x145465=_0x55c384[p3_0x3293(0x3d)](_0x4856cf+0x2)[p3_0x3293(0x64)](p3_0x3293(0x9a))[p3_0x3293(0xb6)]('\x0a');bsStatus(''+_0x586ab7+p3_0x3293(0x217)+_0x145465,![]);}else bsStatus('Réponse\x20:\x20'+_0x13dfa4,!![]);}async function bsMoveSel(){const _0x5d0818=nombre(p3_0x3293(0x1a3));if(_0x5d0818===''){bsStatus(p3_0x3293(0x165),!![]);return;}bsStatus(p3_0x3293(0x14a),![]);const _0xda5d13=await evalES(p3_0x3293(0x5b)+_0x5d0818+'\x22)'),_0x5e8215=bsExplain(_0xda5d13);if(_0x5e8215){bsStatus(_0x5e8215,!![]);return;}_0xda5d13&&_0xda5d13[p3_0x3293(0x1ca)](p3_0x3293(0x1cd))===0x0?bsStatus(p3_0x3293(0x6)+_0xda5d13[p3_0x3293(0x3d)](0x3)+'.\x0a(glissés\x20=\x20bougés\x20simplement\x20·\x20rognés\x20=\x20tête\x20coupée).\x20Vérifie\x20surtout\x20l\x27audio\x20des\x20rushs\x20rognés.',![]):bsStatus(p3_0x3293(0xb1)+_0xda5d13,!![]);}async function bsGapsPreview(){bsStatus('Analyse\x20des\x20vides…',![]);const _0x30bb3f=await evalES(p3_0x3293(0x1d2)),_0x184eec=bsExplain(_0x30bb3f);if(_0x184eec){bsStatus(_0x184eec,!![]);return;}_0x30bb3f&&_0x30bb3f[p3_0x3293(0x1ca)](p3_0x3293(0x1cd))===0x0?bsStatus('Vides\x20détectés\x20:\x0a'+_0x30bb3f[p3_0x3293(0x3d)](0x3)[p3_0x3293(0x64)](p3_0x3293(0x9a))[p3_0x3293(0xb6)]('\x0a'),![]):bsStatus(p3_0x3293(0x132)+_0x30bb3f,!![]);}async function bsCloseGaps(){bsStatus(p3_0x3293(0x1fb),![]);const _0x37eb33=await evalES(p3_0x3293(0xd1)),_0x44c399=bsExplain(_0x37eb33);if(_0x44c399){bsStatus(_0x44c399,!![]);return;}_0x37eb33&&_0x37eb33[p3_0x3293(0x1ca)](p3_0x3293(0x1cd))===0x0?bsStatus('✓\x20'+_0x37eb33[p3_0x3293(0x3d)](0x3)+p3_0x3293(0x1cb),![]):bsStatus(p3_0x3293(0xc0)+_0x37eb33,!![]);}async function bsCutTest(){const _0x2f6491=document[p3_0x3293(0x1da)](p3_0x3293(0x214))[p3_0x3293(0x8e)]?'1':'0';bsStatus(p3_0x3293(0x11f),![]);const _0x584d03=await evalES(p3_0x3293(0x1b3)+_0x2f6491+'\x22)'),_0x14e99e=bsExplain(_0x584d03);if(_0x14e99e){bsStatus(_0x14e99e,!![]);return;}_0x584d03&&_0x584d03['indexOf'](p3_0x3293(0x1cd))===0x0?bsStatus(p3_0x3293(0x150)+_0x584d03[p3_0x3293(0x3d)](0x3)+p3_0x3293(0xf4),![]):bsStatus(p3_0x3293(0x199)+_0x584d03+p3_0x3293(0xcf),!![]);}async function bsRunCutMeasures(){const _0x191f56=bsComputeTimes();if(_0x191f56[p3_0x3293(0x191)]){bsStatus(_0x191f56[p3_0x3293(0x191)],!![]);return;}const _0x5c82b5=parseInt(document['getElementById']('bs-bpb')['value'],0xa)||0x4,_0x3a6c92=parseInt(document[p3_0x3293(0x1da)](p3_0x3293(0xf))['value'],0xa)||0x1,_0x58543b=document['getElementById'](p3_0x3293(0x214))[p3_0x3293(0x8e)]?'1':'0',_0x1a7eb2=_0x191f56[p3_0x3293(0x56)]['filter']((_0xf1d822,_0x17249b)=>_0x17249b%_0x5c82b5===0x0),_0x3a0476=_0x1a7eb2[p3_0x3293(0x4a)]((_0x423d74,_0x2c2498)=>_0x2c2498%_0x3a6c92===0x0)[p3_0x3293(0x4a)](_0x393117=>_0x393117>0.001);if(!_0x3a0476[p3_0x3293(0x13)]){bsStatus(p3_0x3293(0x18f),!![]);return;}bsStatus(p3_0x3293(0x14)+_0x3a0476[p3_0x3293(0x13)]+p3_0x3293(0x1d1),![]);const _0x393eba=await evalES(p3_0x3293(0x144)+_0x3a0476[p3_0x3293(0xb6)](',')+p3_0x3293(0x19)+_0x58543b+'\x22)'),_0x5d7019=bsExplain(_0x393eba);if(_0x5d7019){bsStatus(_0x5d7019,!![]);return;}_0x393eba&&_0x393eba[p3_0x3293(0x1ca)](p3_0x3293(0x1cd))===0x0?bsStatus('✓\x20'+_0x393eba[p3_0x3293(0x3d)](0x3)+p3_0x3293(0x21c)+_0x3a6c92+p3_0x3293(0x1d4)+(_0x3a6c92>0x1?'s':'')+').',![]):bsStatus(p3_0x3293(0x177)+_0x393eba,!![]);}async function bsColorDiag(){bsStatus(p3_0x3293(0xd0),![]);const _0x5baa4d=await evalES(p3_0x3293(0x101)),_0x3dd0b8=bsExplain(_0x5baa4d);if(_0x3dd0b8){bsStatus(_0x3dd0b8,!![]);return;}bsStatus(_0x5baa4d[p3_0x3293(0x3d)](0x3),![]);}const BS_FFPROBE=p3_0x3293(0x130),BS_EXT_VIDEO=[p3_0x3293(0x1b4),p3_0x3293(0x16a),p3_0x3293(0x1aa),p3_0x3293(0xdd),p3_0x3293(0x54),'.mts',p3_0x3293(0xa)];async function bsCompleteCadences(){const _0x25b87f=typeof require==='function'?require:window['cep_node']&&window[p3_0x3293(0x10b)][p3_0x3293(0x30)];if(!_0x25b87f)return;const _0x4c5d9d=_0x25b87f('fs'),_0x497ff5=_0x25b87f(p3_0x3293(0xc)),{execFile:_0x5fd807}=_0x25b87f(p3_0x3293(0x20b));if(!_0x4c5d9d[p3_0x3293(0x18)](BS_FFPROBE))return;const _0x2752ed=await evalES(p3_0x3293(0x13d));if(!_0x2752ed||_0x2752ed[p3_0x3293(0x1ca)](p3_0x3293(0x1cd))!==0x0)return;const _0x42e662=_0x2752ed[p3_0x3293(0x3d)](0x3)['split']('\x0a')[p3_0x3293(0x4a)](Boolean),_0x4adbfa=_0x497ff5['join'](process['env'][p3_0x3293(0xae)],'Adobe',p3_0x3293(0x1a1),p3_0x3293(0xfd),'ClaudePanel',p3_0x3293(0x12)),_0x346779={};_0x4c5d9d['existsSync'](_0x4adbfa)&&_0x4c5d9d[p3_0x3293(0x78)](_0x4adbfa,p3_0x3293(0x17))[p3_0x3293(0x64)](/\r?\n/)['forEach'](_0x4392cb=>{const _0x58672f=_0x4392cb[p3_0x3293(0xa7)]('=');if(_0x4392cb&&_0x4392cb[0x0]!=='#'&&_0x58672f>0x0)_0x346779[_0x4392cb[p3_0x3293(0x3d)](0x0,_0x58672f)[p3_0x3293(0x18b)]()]=!![];});const _0x2c46ba=_0x349221=>_0x497ff5[p3_0x3293(0x1e)](_0x349221,_0x497ff5[p3_0x3293(0xc8)](_0x349221))[p3_0x3293(0x18b)](),_0x8165ca=_0x42e662['filter'](_0x19ffe3=>BS_EXT_VIDEO[p3_0x3293(0x156)](_0x497ff5[p3_0x3293(0xc8)](_0x19ffe3)[p3_0x3293(0x208)]())&&!_0x346779[_0x2c46ba(_0x19ffe3)]&&_0x4c5d9d[p3_0x3293(0x18)](_0x19ffe3));if(!_0x8165ca['length'])return;const _0xae715f=[];for(let _0x5b444c=0x0;_0x5b444c<_0x8165ca[p3_0x3293(0x13)];_0x5b444c++){bsStatus(p3_0x3293(0x68)+(_0x5b444c+0x1)+'/'+_0x8165ca[p3_0x3293(0x13)],![]);const _0x36dd0f=await new Promise(_0x29772c=>_0x5fd807(BS_FFPROBE,['-v',p3_0x3293(0x191),p3_0x3293(0x5),p3_0x3293(0x1b1),p3_0x3293(0xe9),p3_0x3293(0x12c),p3_0x3293(0x60),'csv=p=0',_0x8165ca[_0x5b444c]],{'windowsHide':!![]},(_0x5e6e3a,_0x54f665)=>_0x29772c(_0x5e6e3a?'':String(_0x54f665)[p3_0x3293(0x57)]()))),_0x564ff9=_0x36dd0f[p3_0x3293(0x149)](/^(\d+)\/(\d+)$/);if(!_0x564ff9||+_0x564ff9[0x2]===0x0)continue;const _0x1103aa=Math['round'](+_0x564ff9[0x1]/+_0x564ff9[0x2]*0x64)/0x64;_0xae715f[p3_0x3293(0x20f)](_0x2c46ba(_0x8165ca[_0x5b444c])+'='+_0x1103aa);}if(!_0xae715f[p3_0x3293(0x13)])return;if(!_0x4c5d9d[p3_0x3293(0x18)](_0x4adbfa))_0x4c5d9d['writeFileSync'](_0x4adbfa,p3_0x3293(0x47),p3_0x3293(0x17));const _0x1f59f5=_0x4c5d9d[p3_0x3293(0x78)](_0x4adbfa,p3_0x3293(0x17));_0x4c5d9d[p3_0x3293(0x1f9)](_0x4adbfa,(_0x1f59f5[p3_0x3293(0x198)]('\x0a')?'':'\x0a')+_0xae715f[p3_0x3293(0xb6)]('\x0a')+'\x0a','utf8');try{_0x4c5d9d[p3_0x3293(0xb9)](_0x4adbfa,p3_0x3293(0xf8));}catch(_0x229450){}}async function bsSelectCadence(_0x372fd9,_0x17be4b){if(_0x372fd9!==p3_0x3293(0x12d))try{await bsCompleteCadences();}catch(_0x4f9680){}bsStatus(p3_0x3293(0x128)+_0x17be4b+'…',![]);const _0x117551=await evalES('bsSelectByCadence(\x22'+_0x372fd9+'\x22)'),_0x21bb5e=bsExplain(_0x117551);if(_0x21bb5e){bsStatus(_0x21bb5e,!![]);return;}bsStatus('✓\x20'+_0x117551[p3_0x3293(0x3d)](0x3)+'\x20clip(s)\x20'+_0x17be4b+p3_0x3293(0x1a)+p3_0x3293(0xfa),![]);}function bsSelect50(){bsSelectCadence('50',p3_0x3293(0xcd));}function bsSelect25(){bsSelectCadence('25',p3_0x3293(0x39));}function bsSelect120(){bsSelectCadence(p3_0x3293(0x12d),p3_0x3293(0x1));}let _bsProject='';async function bsRefreshProject(){const _0x398e19=await evalES(p3_0x3293(0x1a9));if(_0x398e19&&_0x398e19[p3_0x3293(0x1ca)](p3_0x3293(0x1cd))===0x0)_bsProject=_0x398e19[p3_0x3293(0x3d)](0x3);return _bsProject;}function bsBpmKey(){return p3_0x3293(0x108)+(_bsProject||p3_0x3293(0x137));}function bsSaveBpm(){const _0x550ea6=document[p3_0x3293(0x1da)](p3_0x3293(0xd9));if(_0x550ea6&&_0x550ea6[p3_0x3293(0x120)][p3_0x3293(0x57)]())localStorage[p3_0x3293(0x1a5)](bsBpmKey(),_0x550ea6[p3_0x3293(0x120)]['trim']());}async function bsRestoreBpm(){await bsRefreshProject();const _0x54d040=document[p3_0x3293(0x1da)](p3_0x3293(0xd9)),_0x2677e2=localStorage[p3_0x3293(0x6e)](bsBpmKey());_0x54d040&&_0x2677e2&&!_0x54d040[p3_0x3293(0x120)][p3_0x3293(0x57)]()&&(_0x54d040['value']=_0x2677e2,fxCurseurs(),bsStatus('BPM\x20mémorisé\x20pour\x20«\x20'+(_bsProject||p3_0x3293(0x10e))+p3_0x3293(0x1e8)+_0x2677e2+p3_0x3293(0x1fc),![]));}(function bsInitBpmMemory(){const _0x497cbc=document[p3_0x3293(0x1da)]('bs-bpm');_0x497cbc&&(_0x497cbc[p3_0x3293(0xdf)]('focus',bsRefreshProject),_0x497cbc[p3_0x3293(0xdf)]('input',bsSaveBpm)),setTimeout(bsRestoreBpm,0x320);}());const $=_0xb9bf78=>document[p3_0x3293(0x85)](_0xb9bf78),$$=_0x17030f=>[...document[p3_0x3293(0x118)](_0x17030f)];function switchTab(_0x2a866b){$$(p3_0x3293(0x49))[p3_0x3293(0x1b2)](_0xe76b46=>_0xe76b46[p3_0x3293(0x206)][p3_0x3293(0x1a4)](p3_0x3293(0x1f),_0xe76b46[p3_0x3293(0x216)]['t']===_0x2a866b)),$$(p3_0x3293(0x81))[p3_0x3293(0x1b2)](_0x40ed10=>_0x40ed10['classList']['toggle']('active',_0x40ed10['id']==='panel-'+_0x2a866b)),localStorage[p3_0x3293(0x1a5)](p3_0x3293(0xdc),_0x2a866b);}$$(p3_0x3293(0x49))[p3_0x3293(0x1b2)](_0x2854b3=>_0x2854b3[p3_0x3293(0xfe)]=()=>switchTab(_0x2854b3[p3_0x3293(0x216)]['t'])),$$(p3_0x3293(0x139))['forEach'](_0x30f5c6=>_0x30f5c6['onclick']=()=>{$$(p3_0x3293(0x139))[p3_0x3293(0x1b2)](_0x37e32a=>_0x37e32a['classList']['toggle']('on',_0x37e32a===_0x30f5c6)),$$(p3_0x3293(0x5f))[p3_0x3293(0x1b2)](_0x4a9937=>_0x4a9937[p3_0x3293(0x206)][p3_0x3293(0x1a4)]('vu',_0x4a9937['id']===p3_0x3293(0x212)+_0x30f5c6[p3_0x3293(0x216)]['x']));}),$$(p3_0x3293(0x110))[p3_0x3293(0x1b2)](_0x8b1aad=>_0x8b1aad[p3_0x3293(0xfe)]=()=>_0x8b1aad['closest'](p3_0x3293(0x37))[p3_0x3293(0x85)]('.aide')['classList'][p3_0x3293(0x1a4)]('vu'));function ouvreCle(_0x4bf087){_0x4bf087[p3_0x3293(0x67)](p3_0x3293(0x18a),$(p3_0x3293(0x6a))['classList']['toggle']('vu'));}if($(p3_0x3293(0xa4)+localStorage[p3_0x3293(0x6e)](p3_0x3293(0xdc))))switchTab(localStorage[p3_0x3293(0x6e)](p3_0x3293(0xdc)));let liT=0x0;async function liaison(){if(fxOccupe||performance[p3_0x3293(0x1c1)]()-liT<0x190)return;liT=performance[p3_0x3293(0x1c1)]();let _0x4c0bd9=null;try{_0x4c0bd9=JSON[p3_0x3293(0x15)](await evalES(p3_0x3293(0x23),!![]));}catch(_0x3b9040){}const _0x413ef7=!!(_0x4c0bd9&&_0x4c0bd9[p3_0x3293(0x157)]),_0x1407c7=$(p3_0x3293(0x1b6));_0x1407c7[p3_0x3293(0x1de)]=p3_0x3293(0xdb)+(_0x413ef7?'ok':p3_0x3293(0x11d)),_0x1407c7['lastElementChild'][p3_0x3293(0x53)]=_0x413ef7?_0x4c0bd9[p3_0x3293(0x157)]:_0x4c0bd9&&!_0x4c0bd9[p3_0x3293(0x5d)]?p3_0x3293(0x4):'Premiere\x20non\x20connecté';_0x413ef7&&(fxFormat(_0x4c0bd9['w'],_0x4c0bd9['h'],_0x4c0bd9[p3_0x3293(0x75)]),await fxLitSel());if(_0x4c0bd9&&_0x4c0bd9[p3_0x3293(0x209)]&&_bsProject&&_0x4c0bd9[p3_0x3293(0x209)]!==_bsProject){_bsProject=_0x4c0bd9['projet'];const _0x385055=$(p3_0x3293(0x167)),_0x3860b5=localStorage[p3_0x3293(0x6e)](bsBpmKey());if(_0x3860b5&&_0x3860b5!==_0x385055[p3_0x3293(0x120)][p3_0x3293(0x57)]())_0x385055[p3_0x3293(0x120)]=_0x3860b5,fxCurseurs(),bsStatus(p3_0x3293(0x5e)+_0x4c0bd9['projet']+p3_0x3293(0x1e8)+_0x3860b5+'.',![]);else{if(!_0x3860b5&&_0x385055[p3_0x3293(0x120)][p3_0x3293(0x57)]())bsStatus(p3_0x3293(0x1b)+_0x385055[p3_0x3293(0x120)][p3_0x3293(0x57)]()+').',![]);}}}setTimeout(liaison,0x258),window[p3_0x3293(0xdf)](p3_0x3293(0xcc),liaison),document[p3_0x3293(0xdf)](p3_0x3293(0x196),liaison);const estT=_0x4dc177=>!!(_0x4dc177&&_0x4dc177[p3_0x3293(0x6f)]),libreT=_0x4d1f8c=>estT(_0x4d1f8c)&&!(fxR[p3_0x3293(0x58)]>0x0&&fxBpm()),nivT=_0x5a4c64=>estT(_0x5a4c64)&&_0x5a4c64[p3_0x3293(0x6f)]!==p3_0x3293(0x201),base=_0x420477=>!estT(_0x420477),FX_CUR=[[p3_0x3293(0x20d),p3_0x3293(0x153),0x0,0xc8],['shake',p3_0x3293(0x93),0x0,0xc8,'\x20%',base],[p3_0x3293(0xd2),p3_0x3293(0x32),0x0,0xc8,'\x20%',base],[p3_0x3293(0xaa),p3_0x3293(0x125),0x0,0xc8,'\x20%',base],[p3_0x3293(0xf6),p3_0x3293(0xec),0x32,0xc8,'\x20%',_0x17651d=>base(_0x17651d)&&!(_0x17651d&&_0x17651d[p3_0x3293(0x7c)])],['contraste',p3_0x3293(0x79),0x0,0xc8,'\x20%',nivT],[p3_0x3293(0x3b),p3_0x3293(0x17e),0x0,0xc8,'\x20%',nivT],['tim',p3_0x3293(0x20a),0x2,0x96,p3_0x3293(0x19f),libreT,0x1],[p3_0x3293(0x1c5),p3_0x3293(0x1b5),0x2,0x1e,'\x20im.',_0x4e5ff7=>estT(_0x4e5ff7)&&fxR['tcad']<0x0,0x1],[p3_0x3293(0x192),'Noir',0x1,0xc,'\x20im.',_0x834a87=>_0x834a87&&_0x834a87[p3_0x3293(0x192)],0x1],[p3_0x3293(0x195),p3_0x3293(0x1ff),0x1,0x10,'',_0x90f834=>_0x90f834&&_0x90f834[p3_0x3293(0x7c)],0x1],[p3_0x3293(0x162),p3_0x3293(0x1ed),0x4,0x32,'\x20im.',_0x2c5861=>_0x2c5861&&_0x2c5861[p3_0x3293(0x7c)]&&fxR[p3_0x3293(0x195)]>0x1&&!(fxR[p3_0x3293(0x7f)]&&fxBpm()),0x1],[p3_0x3293(0x1bb),'Intervalle',0x2,0x8,p3_0x3293(0x19f),_0x3eabe4=>_0x3eabe4&&_0x3eabe4[p3_0x3293(0x21)],0x1],['eclats',p3_0x3293(0xf1),0x2,0x18,'',_0x3cc4fd=>_0x3cc4fd&&_0x3cc4fd[p3_0x3293(0x21)],0x1]],lis=(_0x129960,_0x649e9a)=>{try{return JSON[p3_0x3293(0x15)](localStorage['getItem'](_0x129960))||_0x649e9a;}catch(_0x4b09ce){return _0x649e9a;}};let fxR=Object[p3_0x3293(0x1e4)]({},RT[p3_0x3293(0x12e)],lis(p3_0x3293(0x82),{})),fxFav=lis('red-favoris',{}),fxFam=p3_0x3293(0x122),fxId=null,fxPos=null,fxSeq=null,fxSel=null,fxOccupe=![],fxEnPose=![],fxSuite=null,fxTimer=0x0,fxFps=0x19,fxLum=null;const fxTrop=_0x49100c=>_0x49100c>0x0&&RT[p3_0x3293(0xcb)](Object[p3_0x3293(0x1e4)]({},fxR,{'cadence':_0x49100c,'bpm':fxBpm(),'fps':fxFps}));function fxAgit(_0x3f5514,_0x1faf1b){const _0x1a2bf9=RT['T'][_0x3f5514];if(_0x1faf1b===p3_0x3293(0xf6))return!![];if(_0x1faf1b===p3_0x3293(0xaa))return!!_0x1a2bf9[p3_0x3293(0x140)];if(_0x1faf1b===p3_0x3293(0xd2))return!!(_0x1a2bf9['bl']||_0x1a2bf9['sl']);if(_0x1faf1b===p3_0x3293(0x1c8))return!!(_0x1a2bf9['sh']||_0x1a2bf9['sl']&&_0x1a2bf9['sl'][0x0]);return!!(_0x1a2bf9[p3_0x3293(0x7e)]||_0x1a2bf9[p3_0x3293(0x21)]||_0x1a2bf9['z']||_0x1a2bf9[p3_0x3293(0x174)]||_0x1a2bf9['sl']||_0x1a2bf9[p3_0x3293(0xf7)]||_0x1a2bf9[p3_0x3293(0x7c)]||_0x1a2bf9[p3_0x3293(0x6f)]);}function fxDessine(){const _0x2077b9=[p3_0x3293(0x122),p3_0x3293(0x138),...new Set(Object['values'](RT['T'])[p3_0x3293(0x160)](_0x28c341=>_0x28c341[p3_0x3293(0xa8)]))];$(p3_0x3293(0x86))[p3_0x3293(0xb5)]=_0x2077b9[p3_0x3293(0x160)](_0x4ec6a5=>p3_0x3293(0x1c4)+(_0x4ec6a5===fxFam?'on':'')+p3_0x3293(0x61)+_0x4ec6a5+'\x22>'+_0x4ec6a5+p3_0x3293(0x14c))[p3_0x3293(0xb6)](''),$$(p3_0x3293(0x13a))[p3_0x3293(0x1b2)](_0x139083=>_0x139083[p3_0x3293(0xfe)]=()=>{fxFam=_0x139083[p3_0x3293(0x216)]['f'],fxDessine();});const _0x4a27d4=Object[p3_0x3293(0x4f)](RT['T'])[p3_0x3293(0x4a)](_0xe36f0f=>fxFam===p3_0x3293(0x122)||(fxFam==='Favoris'?fxFav[_0xe36f0f]:RT['T'][_0xe36f0f][p3_0x3293(0xa8)]===fxFam));$(p3_0x3293(0x3))[p3_0x3293(0xb5)]=_0x4a27d4[p3_0x3293(0x160)](_0x28d0ea=>p3_0x3293(0x218)+(_0x28d0ea===fxId?'\x20on':'')+p3_0x3293(0xad)+_0x28d0ea+'\x22><button\x20class=\x22pose\x22\x20title=\x22Clic\x20:\x20choisir\x20et\x20régler.\x20Double-clic\x20:\x20poser\x20sur\x20la\x20coupe\x22><span\x20class=\x22vue\x22\x20style=\x22background-image:url('+(fxVig[_0x28d0ea]||'vignettes/'+_0x28d0ea+p3_0x3293(0x14e))+p3_0x3293(0x1c9)+(RT['T'][_0x28d0ea]['sl']||RT['T'][_0x28d0ea]['spin']?0x5:0x8)+p3_0x3293(0x7d)+RT['T'][_0x28d0ea][p3_0x3293(0x146)]+p3_0x3293(0x74)+(fxFav[_0x28d0ea]?p3_0x3293(0xa6):'')+p3_0x3293(0x16c))['join']('')||p3_0x3293(0x1a6),$$(p3_0x3293(0x170))['forEach'](_0x4dc399=>{const _0x5483b1=_0x4dc399[p3_0x3293(0x216)]['i'],_0x1523d6=_0x4dc399[p3_0x3293(0x85)]('.pose');_0x1523d6[p3_0x3293(0xfe)]=_0x1fbb13=>{if(_0x1fbb13[p3_0x3293(0x1c3)]<0x2)fxChoisit(_0x5483b1,_0x4dc399);},_0x1523d6[p3_0x3293(0x45)]=()=>{fxChoisit(_0x5483b1,_0x4dc399),clearTimeout(fxVue),fxPose();},_0x4dc399[p3_0x3293(0x168)]=()=>fxMontre(_0x5483b1,fxFam===p3_0x3293(0x138)?Object[p3_0x3293(0x1e4)]({},RT[p3_0x3293(0x12e)],fxFav[_0x5483b1]):fxR),_0x4dc399['onmouseleave']=()=>{if(fxId)fxMontre(fxId);},_0x4dc399[p3_0x3293(0x85)](p3_0x3293(0x1bf))[p3_0x3293(0xfe)]=()=>{if(fxFav[_0x5483b1])delete fxFav[_0x5483b1];else fxFav[_0x5483b1]=Object[p3_0x3293(0x1e4)]({},fxR);localStorage[p3_0x3293(0x1a5)](p3_0x3293(0xb8),JSON['stringify'](fxFav)),fxDessine();};});}let fxVue=null,fxFavLu=null,fxLaisse=null;function fxChoisit(_0x3c117f,_0x2dce39){clearTimeout(fxTimer);if(fxSuite===fxPose)fxSuite=null;if(fxFam!==p3_0x3293(0x138))fxFavLu=null;else fxFavLu!==_0x3c117f&&(fxR=Object['assign']({},RT[p3_0x3293(0x12e)],fxFav[_0x3c117f]),fxFavLu=_0x3c117f);if(fxSel)fxLaisse=fxSel[p3_0x3293(0x155)];fxId=_0x3c117f,fxPos=null,fxSel=null,$$(p3_0x3293(0x170))[p3_0x3293(0x1b2)](_0x42bd24=>_0x42bd24['classList'][p3_0x3293(0x1a4)]('on',_0x42bd24===_0x2dce39)),fxCurseurs(),fxMontre(_0x3c117f),bsStatus(RT['T'][_0x3c117f][p3_0x3293(0x146)]+p3_0x3293(0x1c0),![]),clearTimeout(fxVue),fxVue=setTimeout(async()=>{if(fxOccupe)return;fxOccupe=!![];try{await fxMesImages();}catch(_0x1f39cf){}fxOccupe=![];if(fxSuite){const _0x5e0542=fxSuite;fxSuite=null,_0x5e0542();}},0x1c2);}const fxVig={};async function fxVignettes(){const _0x4fb33f=[];for(const _0x3926d0 of Object['keys'](RT['T']))if(!fxVig[_0x3926d0])await new Promise(_0xf03a3f=>{const _0x17bdda=new Image();_0x17bdda[p3_0x3293(0x14d)]=_0xf03a3f,_0x17bdda[p3_0x3293(0x40)]=()=>{_0x4fb33f['push'](_0x3926d0),_0xf03a3f();},_0x17bdda[p3_0x3293(0x48)]='vignettes/'+_0x3926d0+p3_0x3293(0x14e);});if(!_0x4fb33f['length'])return;const _0xc190e1=document[p3_0x3293(0x18e)]('canvas'),_0x554e29=document[p3_0x3293(0x18e)](p3_0x3293(0x176));_0xc190e1[p3_0x3293(0x20c)]=0x180,_0xc190e1[p3_0x3293(0xeb)]=0xd8,_0x554e29[p3_0x3293(0x20c)]=0x1200,_0x554e29[p3_0x3293(0xeb)]=0x6c;const _0x1e4f72=RTApercu(_0xc190e1);if(!_0x1e4f72)return;await _0x1e4f72[p3_0x3293(0xbf)]([p3_0x3293(0x96),0x5,0x2,0xa],[p3_0x3293(0x181),0x5,0x5,0x19]);for(const _0x50b5b9 of _0x4fb33f){_0x1e4f72['id']=_0x50b5b9,_0x1e4f72['R']=Object[p3_0x3293(0x1e4)]({},RT[p3_0x3293(0x12e)],{'tim':0xe,'tint':0x7,'coups':0x2,'pcad':0x0,'pim':0x9});for(let _0xd07cec=0x0;_0xd07cec<0x18;_0xd07cec++){_0x1e4f72[p3_0x3293(0x1ae)](_0xd07cec-0x6),_0x554e29[p3_0x3293(0x2d)]('2d')['drawImage'](_0xc190e1,_0xd07cec*0xc0,0x0,0xc0,0x6c);}fxVig[_0x50b5b9]=_0x554e29['toDataURL']('image/jpeg',0.8);}_0x1e4f72[p3_0x3293(0xa9)]=!![],_0x1e4f72[p3_0x3293(0x5c)]=null,_0x1e4f72[p3_0x3293(0x1fe)](),fxDessine();}function fxTitre(){$(p3_0x3293(0x1d3))[p3_0x3293(0x53)]=fxId?(fxSel?p3_0x3293(0x119):'Prochaine\x20pose\x20:\x20')+RT['T'][fxId][p3_0x3293(0x146)]:'Dosage';}async function fxLitSel(){if(fxOccupe)return;let _0x14cf93=null;try{_0x14cf93=JSON[p3_0x3293(0x15)](await evalES(p3_0x3293(0x2c),!![]));}catch(_0xbe93df){}if(fxOccupe||!_0x14cf93)return;if(!_0x14cf93['nom']){fxLaisse=null;fxSel&&(fxSel=null,fxPos=null,fxTitre());return;}const _0x39d1c1=[_0x14cf93['id'],_0x14cf93['piste'],_0x14cf93['start'],_0x14cf93['nom']][p3_0x3293(0xb6)]();if(fxSel?fxSel[p3_0x3293(0x155)]===_0x39d1c1:fxLaisse===_0x39d1c1)return;fxLaisse=null;const _0x35e194=RT['denomme'](_0x14cf93[p3_0x3293(0x146)]);if(!_0x35e194)return;clearTimeout(fxTimer),fxId=_0x35e194['id'],fxR=_0x35e194['R'],fxLum=_0x35e194[p3_0x3293(0x12b)],fxPos=String(+_0x14cf93[p3_0x3293(0x1dd)]+_0x35e194['de']*_0x14cf93['im']),fxSeq=_0x14cf93['id'],fxSel={'cle':_0x39d1c1,'piste':_0x14cf93[p3_0x3293(0x7)],'start':_0x14cf93['start']},_0x35e194[p3_0x3293(0x1af)]&&!fxBpm()&&($(p3_0x3293(0x167))[p3_0x3293(0x120)]=_0x35e194['bpm'],bsSaveBpm()),fxDessine(),fxCurseurs(),fxMontre(fxId),bsStatus(p3_0x3293(0x211)+RT['T'][fxId][p3_0x3293(0x146)]+p3_0x3293(0x124)+(_0x35e194[p3_0x3293(0x1af)]&&_0x35e194[p3_0x3293(0x1af)]!==fxBpm()?'\x20(posé\x20à\x20'+_0x35e194['bpm']+p3_0x3293(0xe7)+fxBpm()+')':'')+p3_0x3293(0x18d),![]);}const FX_COMMUN=[p3_0x3293(0x20d),p3_0x3293(0x1c8),p3_0x3293(0xd2),p3_0x3293(0xaa),p3_0x3293(0xf6)];function fxCurseurs(){const _0x1f8c92=fxId?RT['T'][fxId]:null,_0x2c901e=fxR['bpm']=fxBpm(),_0xf0fbd=_0x1f8c92&&_0x1f8c92[p3_0x3293(0x21)];fxTitre(),$(p3_0x3293(0x99))[p3_0x3293(0xb5)]=FX_CUR[p3_0x3293(0x4a)](_0x4e278d=>!_0x4e278d[0x5]||_0x4e278d[0x5](_0x1f8c92))[p3_0x3293(0x160)](_0xb023d4=>'<label\x20class=\x22cur'+(_0x1f8c92&&FX_COMMUN[p3_0x3293(0x156)](_0xb023d4[0x0])&&!fxAgit(fxId,_0xb023d4[0x0])?p3_0x3293(0x1e6):'')+p3_0x3293(0x15e)+_0xb023d4[0x1]+p3_0x3293(0x210)+_0xb023d4[0x2]+p3_0x3293(0x6c)+_0xb023d4[0x3]+'\x22\x20step=\x22'+(_0xb023d4[0x6]||0x5)+'\x22\x20value=\x22'+fxR[_0xb023d4[0x0]]+'\x22\x20data-c=\x22'+_0xb023d4[0x0]+'\x22\x20data-u=\x22'+(_0xb023d4[0x4]===undefined?'\x20%':_0xb023d4[0x4])+'\x22\x20title=\x22Double-clic\x20:\x20valeur\x20de\x20base\x22><output>'+fxR[_0xb023d4[0x0]]+(_0xb023d4[0x4]===undefined?'\x20%':_0xb023d4[0x4])+p3_0x3293(0x2a))['join']('');if(_0xf0fbd&&fxR[p3_0x3293(0x172)]&&_0x2c901e){const _0x30a586=$('[data-c=intervalle]')[p3_0x3293(0xd5)]('.cur');_0x30a586[p3_0x3293(0x206)][p3_0x3293(0x83)]('off'),_0x30a586['querySelector']('output')['textContent']=fxTrop(fxR['cadence'])?p3_0x3293(0x31):(RT[p3_0x3293(0x70)](Object[p3_0x3293(0x1e4)]({},fxR,{'fps':fxFps}))*fxFps/0x19)['toFixed'](0x1)['replace']('.',',')+p3_0x3293(0x19f);}const _0x2b08f1=[[0x1,p3_0x3293(0xbe)],[0x2,'1/8'],[0x4,p3_0x3293(0x151)],[0x8,p3_0x3293(0x202)]],_0x53db37=[];if(_0xf0fbd)_0x53db37[p3_0x3293(0x20f)](['cadence','',[[0x0,p3_0x3293(0x2b)],..._0x2b08f1,[0x10,p3_0x3293(0xf0)]],_0x2c901e?fxR[p3_0x3293(0x172)]||0x0:0x0]);if(_0x1f8c92&&_0x1f8c92[p3_0x3293(0x7c)]&&fxR[p3_0x3293(0x195)]>0x1)_0x53db37[p3_0x3293(0x20f)]([p3_0x3293(0x7f),'',[[0x0,'Libre'],[0.5,p3_0x3293(0x10c)],[0x1,'1/4'],[0x2,p3_0x3293(0xa0)],[0x4,p3_0x3293(0x151)]],_0x2c901e?fxR[p3_0x3293(0x7f)]:0x0]);estT(_0x1f8c92)&&(_0x53db37[p3_0x3293(0x20f)]([p3_0x3293(0x58),p3_0x3293(0x92),[[0x0,p3_0x3293(0x2b)],[0.5,'½'],[0x1,'1'],[0x2,'2'],[0x4,'4'],[0x8,'8'],[0x10,'16']],_0x2c901e?fxR[p3_0x3293(0x58)]:0x0]),_0x53db37[p3_0x3293(0x20f)]([p3_0x3293(0xe3),_0x1f8c92[p3_0x3293(0x6f)]===p3_0x3293(0x1a0)?p3_0x3293(0x1ac):p3_0x3293(0x20),[..._0x1f8c92[p3_0x3293(0x6f)]===p3_0x3293(0x1a0)?[]:[[0x0,'Non']],[-0x1,'Libre'],..._0x2b08f1],fxR[p3_0x3293(0xe3)]>0x0&&!_0x2c901e?-0x9:_0x1f8c92[p3_0x3293(0x6f)]===p3_0x3293(0x1a0)&&!fxR[p3_0x3293(0xe3)]?_0x2c901e?0x1:-0x9:fxR['tcad']]));const _0x2c047e=_0x1f8c92&&(_0x1f8c92[p3_0x3293(0x136)]||_0x1f8c92[p3_0x3293(0x6f)]==='NR'||_0x1f8c92[p3_0x3293(0x6f)]===p3_0x3293(0x1a0));$(p3_0x3293(0x15c))[p3_0x3293(0xb5)]=_0x53db37[p3_0x3293(0x160)](([_0x44e095,_0x8c6131,_0xa8717,_0x40c7f4])=>'<div\x20class=\x22cad\x22\x20data-r=\x22'+_0x44e095+'\x22>'+(_0x8c6131?p3_0x3293(0x9e)+_0x8c6131+'</b>':'')+_0xa8717[p3_0x3293(0x160)](_0x2076f9=>p3_0x3293(0x41)+_0x2076f9[0x0]+p3_0x3293(0x1d9)+(_0x40c7f4===_0x2076f9[0x0]?'on':'')+(/cad/[p3_0x3293(0x1e3)](_0x44e095)&&fxTrop(_0x2076f9[0x0])?p3_0x3293(0x1f5):'')+p3_0x3293(0x62)+(/cad/[p3_0x3293(0x1e3)](_0x44e095)&&fxTrop(_0x2076f9[0x0])?p3_0x3293(0x15d):_0x2076f9[0x0]>0x0?p3_0x3293(0x14b):_0x2076f9[0x1])+'\x22>'+_0x2076f9[0x1]+p3_0x3293(0x14c))['join']('')+p3_0x3293(0x0))[p3_0x3293(0xb6)]('')+(_0x2c047e?p3_0x3293(0xb)+RT[p3_0x3293(0xd6)][p3_0x3293(0x160)]((_0x51cafd,_0x93270f)=>p3_0x3293(0x180)+((fxR['couleur']||0x0)===_0x93270f?'\x20on':'')+p3_0x3293(0x6b)+_0x93270f+'\x22\x20title=\x22'+_0x51cafd[0x0]+p3_0x3293(0x16b)+_0x51cafd[0x0]+p3_0x3293(0x1f0)+_0x51cafd[0x1]['map'](_0x197321=>Math[p3_0x3293(0x1d)](_0x197321*0xff))[p3_0x3293(0xb6)]()+p3_0x3293(0x114))['join']('')+p3_0x3293(0x0):'');if(_0x53db37[p3_0x3293(0x13)])$(p3_0x3293(0xd))['insertAdjacentHTML'](p3_0x3293(0x1c),p3_0x3293(0x171)+(_0x2c901e||'')+'\x22\x20placeholder=\x22140\x22></label>');$$(p3_0x3293(0xf2))['forEach'](_0x389cc0=>_0x389cc0[p3_0x3293(0xfe)]=()=>{const _0x34f60d=_0x389cc0[p3_0x3293(0xd5)]('.cad')[p3_0x3293(0x216)]['r'],_0x58efc8=+_0x389cc0[p3_0x3293(0x216)]['k'];fxR[_0x34f60d]=_0x58efc8,fxCurseurs(),fxRedose();if(_0x34f60d!==p3_0x3293(0xbd)&&_0x58efc8>0x0&&!fxBpm()){const _0x543e23=$(p3_0x3293(0x9c));_0x543e23['classList'][p3_0x3293(0x83)](p3_0x3293(0xd3)),_0x543e23[p3_0x3293(0xcc)](),bsStatus(p3_0x3293(0x29),![]);}});if(_0x53db37[p3_0x3293(0x13)])$(p3_0x3293(0x9c))[p3_0x3293(0x123)]=_0x33051a=>{$('#bs-bpm')[p3_0x3293(0x120)]=_0x33051a[p3_0x3293(0x173)][p3_0x3293(0x120)]['trim'](),bsSaveBpm(),fxCurseurs(),fxRedose();};$$('#fx-cur\x20input')[p3_0x3293(0x1b2)](_0x3cd039=>{_0x3cd039[p3_0x3293(0x38)]=()=>{fxR[_0x3cd039[p3_0x3293(0x216)]['c']]=+_0x3cd039[p3_0x3293(0x120)],_0x3cd039[p3_0x3293(0x28)][p3_0x3293(0x53)]=_0x3cd039[p3_0x3293(0x120)]+_0x3cd039[p3_0x3293(0x216)]['u'],fxRedose();};if(_0x3cd039[p3_0x3293(0x216)]['c']===p3_0x3293(0x195))_0x3cd039[p3_0x3293(0x123)]=()=>fxCurseurs();_0x3cd039[p3_0x3293(0x45)]=()=>{_0x3cd039[p3_0x3293(0x120)]=RT[p3_0x3293(0x12e)][_0x3cd039[p3_0x3293(0x216)]['c']],_0x3cd039[p3_0x3293(0x38)]();};});}function fxBpm(){const _0xdd758f=parseFloat($('#bs-bpm')[p3_0x3293(0x120)][p3_0x3293(0x1f2)](',','.'));return _0xdd758f>=0x28&&_0xdd758f<=0x12c?_0xdd758f:0x0;}$(p3_0x3293(0x167))[p3_0x3293(0xdf)]('change',()=>fxCurseurs());function fxRedose(){fxMontre(fxId||fxAp&&fxAp['id']||'flash_secousse'),localStorage[p3_0x3293(0x1a5)](p3_0x3293(0x82),JSON[p3_0x3293(0x147)](fxR)),clearTimeout(fxTimer);if(fxId&&(fxPos||fxEnPose===fxId))fxTimer=setTimeout(fxPose,0xfa);}function fxZero(){fxR=Object[p3_0x3293(0x1e4)]({},RT[p3_0x3293(0x12e)]),fxCurseurs(),fxRedose();}async function fxPose(){if(fxOccupe){fxSuite=fxPose;return;}const _0x5c2b6c=fxId;fxOccupe=!![],fxEnPose=_0x5c2b6c;try{if(!fxPos){fxLum=null;try{await fxMesImages();}catch(_0x27579a){}}const _0x1f55e4=await RT[p3_0x3293(0x102)](evalES,fxPrepare,_0x5c2b6c,Object[p3_0x3293(0x1e4)]({},fxR,{'lum':fxLum}),fxPos,fxSeq,fxPos&&fxSel);if(_0x5c2b6c===fxId){fxPos=_0x1f55e4['ok']?_0x1f55e4[p3_0x3293(0x13b)]:null,fxSeq=_0x1f55e4['ok']?_0x1f55e4[p3_0x3293(0x157)]:null,fxSel=_0x1f55e4['ok']?{'cle':[_0x1f55e4[p3_0x3293(0x157)],_0x1f55e4[p3_0x3293(0x7)],_0x1f55e4['start'],_0x1f55e4[p3_0x3293(0x146)]][p3_0x3293(0xb6)](),'piste':_0x1f55e4[p3_0x3293(0x7)],'start':_0x1f55e4[p3_0x3293(0x1dd)]}:null,fxTitre();if(!_0x1f55e4['ok']&&fxSuite===fxPose)fxSuite=null;}bsStatus(_0x1f55e4[p3_0x3293(0xd8)],!_0x1f55e4['ok']);}catch(_0x374bc8){bsStatus(p3_0x3293(0xef)+_0x374bc8[p3_0x3293(0x14f)],!![]);}fxOccupe=fxEnPose=![];if(fxSuite){const _0x26ac6a=fxSuite;fxSuite=null,_0x26ac6a();}}async function fxEnleve(){if(fxOccupe){fxSuite=fxEnleve;return;}clearTimeout(fxTimer),fxOccupe=!![];try{const _0x4b37e5=await RT['poser'](evalES,fxPrepare,null,fxR);fxPos=null,fxSel=null,fxTitre(),bsStatus(_0x4b37e5[p3_0x3293(0xd8)],!_0x4b37e5['ok']);}catch(_0x23f733){bsStatus(p3_0x3293(0xef)+_0x23f733['message'],!![]);}fxOccupe=![];if(fxSuite){const _0x101483=fxSuite;fxSuite=null,_0x101483();}}const RF={'b64':_0x3bf153=>{let _0x2f7010='';for(let _0x24e037=0x0;_0x24e037<_0x3bf153[p3_0x3293(0x13)];_0x24e037+=0x8000)_0x2f7010+=String[p3_0x3293(0x4c)]['apply'](null,_0x3bf153[p3_0x3293(0x10)](_0x24e037,_0x24e037+0x8000));return btoa(_0x2f7010);},'fs':()=>{if(!(window[p3_0x3293(0x22)]&&window[p3_0x3293(0x22)]['fs']))throw new Error(p3_0x3293(0x16e));return window[p3_0x3293(0x22)]['fs'];},'lit':_0x5a49e9=>{const _0x144162=RF['fs']()[p3_0x3293(0x154)](_0x5a49e9,p3_0x3293(0x9d));if(_0x144162[p3_0x3293(0x5d)])throw new Error(p3_0x3293(0x5a)+_0x144162[p3_0x3293(0x5d)]+p3_0x3293(0x12a)+_0x5a49e9[p3_0x3293(0x64)]('/')[p3_0x3293(0x204)]());return _0x144162['data'];},'ecrit':(_0x3944bc,_0x2621aa)=>{const _0x22abbc=RF['fs']()[p3_0x3293(0x76)](_0x3944bc,_0x2621aa,p3_0x3293(0x9d));if(_0x22abbc[p3_0x3293(0x5d)])throw new Error(p3_0x3293(0x1d6)+_0x22abbc[p3_0x3293(0x5d)]+p3_0x3293(0x12a)+_0x3944bc[p3_0x3293(0x64)]('/')[p3_0x3293(0x204)]());},'existe':_0x8c0f05=>!RF['fs']()[p3_0x3293(0xfb)](_0x8c0f05)[p3_0x3293(0x5d)],'dossier':_0x5b27d3=>{if(!RF[p3_0x3293(0x2)](_0x5b27d3)){const _0x1a116b=RF['fs']()[p3_0x3293(0x104)](_0x5b27d3);if(_0x1a116b[p3_0x3293(0x5d)])throw new Error(p3_0x3293(0x17c)+_0x1a116b['err']+')');}},'efface':_0x1cec97=>{try{RF['fs']()[p3_0x3293(0x19c)](_0x1cec97);}catch(_0x1c65db){}},'temp':async()=>{const _0x4b471b=await evalES('(function(){var\x20d=Folder.temp;if(!d.exists)d.create();return\x20\x27OK:\x27+d.fsName;})()');if(_0x4b471b[p3_0x3293(0x1ca)](p3_0x3293(0x1cd)))throw new Error(p3_0x3293(0x8f));return _0x4b471b[p3_0x3293(0x1e1)](0x3)['replace'](/\\/g,'/');},'gzip':async _0x53ecad=>new Uint8Array(await new Response(new Blob([_0x53ecad])[p3_0x3293(0x34)]()[p3_0x3293(0x17f)](new CompressionStream(p3_0x3293(0x197))))[p3_0x3293(0xe0)]())};async function fxPrepare(_0x3b3a15){if(_0x3b3a15[p3_0x3293(0x11c)])return!![];bsStatus(p3_0x3293(0x186),![]);let _0x3d595b=null;const _0x5e938d={},_0x324d01=()=>{const _0x5de301=crypto['getRandomValues'](new Uint8Array(0x10));return _0x5de301[0x6]=_0x5de301[0x6]&0xf|0x40,_0x5de301[0x8]=_0x5de301[0x8]&0x3f|0x80,Array[p3_0x3293(0x112)](_0x5de301,_0x352992=>_0x352992[p3_0x3293(0x1b0)](0x10)['padStart'](0x2,'0'))['join']('')['replace'](/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5');};try{const _0x1887c0=await new Promise((_0x31f377,_0x2f3ad8)=>{const _0x3ff66f=new XMLHttpRequest();_0x3ff66f[p3_0x3293(0x7b)](p3_0x3293(0xab),'calque-modele.xml'),_0x3ff66f['overrideMimeType']('text/plain;\x20charset=utf-8'),_0x3ff66f[p3_0x3293(0x14d)]=()=>_0x31f377(_0x3ff66f[p3_0x3293(0x3e)]),_0x3ff66f[p3_0x3293(0x40)]=()=>_0x2f3ad8(new Error(p3_0x3293(0xf3))),_0x3ff66f[p3_0x3293(0x200)]();}),_0x37cd23=_0x1887c0[p3_0x3293(0x1f2)](/@L@/g,_0x3b3a15['w'])[p3_0x3293(0x1f2)](/@H@/g,_0x3b3a15['h'])[p3_0x3293(0x1f2)](/@NOM@/g,p3_0x3293(0x4d)+_0x3b3a15['w']+'x'+_0x3b3a15['h'])['replace'](/@U\d+@/g,_0x504ac1=>_0x5e938d[_0x504ac1]||(_0x5e938d[_0x504ac1]=_0x324d01())),_0x231230=await RF[p3_0x3293(0x27)]()+p3_0x3293(0x1ef)+_0x3b3a15['w']+'x'+_0x3b3a15['h']+'-'+Date[p3_0x3293(0x1c1)]()+p3_0x3293(0x21a);RF[p3_0x3293(0x15f)](_0x231230,RF[p3_0x3293(0x44)](await RF[p3_0x3293(0x197)](_0x37cd23))),_0x3d595b=_0x231230;const _0x55c1a8=await evalES(p3_0x3293(0x111)+JSON[p3_0x3293(0x147)](_0x3d595b)+')');return _0x55c1a8==='OK'?!![]:p3_0x3293(0x8b)+_0x55c1a8['replace'](/^ERR:/,'');}catch(_0x3c8952){return p3_0x3293(0x8b)+_0x3c8952[p3_0x3293(0x14f)];}finally{if(_0x3d595b)RF[p3_0x3293(0x1b7)](_0x3d595b);}}let fxAp=null;function p3_0x3293(_0x2f80b9,_0x1531b4){const _0x3293ec=p3_0x1531();return p3_0x3293=function(_0xd7c1b6,_0x1350e7){_0xd7c1b6=_0xd7c1b6-0x0;let _0x4e4e5c=_0x3293ec[_0xd7c1b6];return _0x4e4e5c;},p3_0x3293(_0x2f80b9,_0x1531b4);}function fxDemarre(_0x532303,_0x55ecb4){const _0x20ca5=fxAp;let _0x13834d=null;try{_0x13834d=RTApercu($('#fx-toile'));}catch(_0x56df02){}fxAp=_0x13834d,$(p3_0x3293(0x11b))[p3_0x3293(0x1fd)][p3_0x3293(0x185)]=_0x13834d?'':p3_0x3293(0x1d0);if(!_0x13834d)return;_0x20ca5&&(_0x13834d['id']=_0x20ca5['id'],_0x13834d['vitesse']=_0x20ca5[p3_0x3293(0xfc)],_0x13834d[p3_0x3293(0x187)]=_0x20ca5[p3_0x3293(0x187)],_0x13834d[p3_0x3293(0xc5)](_0x20ca5['w'],_0x20ca5['h'],_0x20ca5[p3_0x3293(0x75)])),_0x13834d[p3_0x3293(0x5c)]=()=>{if(_0x55ecb4<0x5)setTimeout(()=>{const _0x26268a=$(p3_0x3293(0x97));_0x26268a[p3_0x3293(0x188)](_0x26268a[p3_0x3293(0x1fa)]()),fxDemarre(_0x13834d['src'],_0x55ecb4+0x1);},0x3e8);},_0x13834d[p3_0x3293(0xbf)](..._0x532303)[p3_0x3293(0x95)](()=>{if(fxId)_0x13834d['id']=fxId;_0x13834d['R']=fxR,_0x13834d[p3_0x3293(0x135)](),_0x13834d[p3_0x3293(0x1e5)]();})[p3_0x3293(0x43)](()=>{});}fxDemarre([['vignettes/apercu-a.jpg',0x5,0x2,0xa],['vignettes/apercu-b.jpg',0x5,0x5,0x19]],0x0),document['addEventListener'](p3_0x3293(0x196),()=>{fxAp&&(fxAp[p3_0x3293(0x187)]=!![],fxAp[p3_0x3293(0x163)]());}),document[p3_0x3293(0xdf)]('mouseleave',()=>{fxAp&&(fxAp['survol']=![],fxAp[p3_0x3293(0x163)]());});function fxMontre(_0x14fdf3,_0x4e42c9){if(!fxAp)return;fxAp[p3_0x3293(0x163)]();if(fxAp['id']!==_0x14fdf3)fxAp[p3_0x3293(0x135)]();fxAp['id']=_0x14fdf3,fxAp['R']=_0x4e42c9||fxR,fxAp['R'][p3_0x3293(0x1af)]=fxBpm(),fxAp['R'][p3_0x3293(0x12b)]=null;}function fxVitesse(){if(!fxAp)return;fxAp['reveil'](),fxAp[p3_0x3293(0xfc)]=fxAp['vitesse']===0x1?0.25:0x1,fxAp[p3_0x3293(0x135)]();const _0x22a161=$(p3_0x3293(0x159));_0x22a161[p3_0x3293(0x206)][p3_0x3293(0x1a4)]('on',fxAp[p3_0x3293(0xfc)]!==0x1),_0x22a161[p3_0x3293(0x67)](p3_0x3293(0x3a),fxAp[p3_0x3293(0xfc)]!==0x1);}function fxFormat(_0x4d010c,_0x1ffe92,_0x4957b9){_0x4957b9&&Math[p3_0x3293(0x21b)](_0x4957b9-fxFps)>0.01&&(fxFps=_0x4957b9,fxCurseurs());if(!fxAp||!(_0x4d010c&&_0x1ffe92))return;fxAp[p3_0x3293(0xc5)](_0x4d010c,_0x1ffe92,fxFps);const _0x4294fc=$(p3_0x3293(0x11b)),_0xaa8895=_0x4d010c+'/'+_0x1ffe92;_0x4294fc[p3_0x3293(0x216)]['f']!==_0xaa8895&&(_0x4294fc[p3_0x3293(0x216)]['f']=_0xaa8895,_0x4294fc[p3_0x3293(0x1fd)][p3_0x3293(0x148)]=_0xaa8895,fxRetaille());}async function fxMesImages(){if(!fxAp)return;const _0x2169fc=await RF['temp'](),_0x2a0c99=['a','b']['map'](_0x147964=>_0x2169fc+p3_0x3293(0x1e9)+_0x147964+p3_0x3293(0x55));_0x2a0c99[p3_0x3293(0x1b2)](RF['efface']);if(await evalES(p3_0x3293(0x1d8)+JSON[p3_0x3293(0x147)](_0x2169fc)+')')!=='OK')return;const [_0x19bf8f,_0x2c2d35]=_0x2a0c99['map'](_0x4bb91f=>p3_0x3293(0xa5)+RF[p3_0x3293(0x4b)](_0x4bb91f));_0x2a0c99[p3_0x3293(0x1b2)](RF[p3_0x3293(0x1b7)]),await fxAp[p3_0x3293(0xbf)]([_0x19bf8f,0x1,0x1,0x1],[_0x2c2d35,0x1,0x1,0x1]),fxLum=fxAp['lum'],fxAp[p3_0x3293(0x1f3)]();}function fxTaille(_0x1e255f,_0x3e2647){const _0x282242=$(p3_0x3293(0xe4))[p3_0x3293(0xd5)](p3_0x3293(0xaf)),_0x393a22=$(p3_0x3293(0x11b)),_0x4e0a49=$('#fx-grille'),_0x1d8662=_0x1e255f;if(_0x1e255f!==null)_0x1e255f=_0x1e255f<0x2d?0x0:Math[p3_0x3293(0x1d)](Math[p3_0x3293(0x31)](0x2d,Math[p3_0x3293(0x88)](_0x1e255f,(_0x282242[p3_0x3293(0x105)]-0x18)*(fxAp?fxAp['h']/fxAp['w']:0.5625),innerHeight>0x2bc?_0x393a22[p3_0x3293(0x90)]+_0x4e0a49[p3_0x3293(0x190)]-0x70:innerHeight*0.45)));_0x282242[p3_0x3293(0x206)]['toggle'](p3_0x3293(0x1f7),_0x1e255f===0x0);if(_0x1e255f)_0x282242['style']['setProperty']('--ap',_0x1e255f+'px');else _0x282242['style'][p3_0x3293(0x1ba)](p3_0x3293(0x127));if(_0x3e2647){if(_0x1e255f===null)localStorage[p3_0x3293(0xd7)]('red-apercu');else localStorage[p3_0x3293(0x1a5)]('red-apercu',_0x1d8662<0x2d?0x0:_0x1e255f);}if(fxAp)fxAp[p3_0x3293(0x163)]();}function fxRetaille(){const _0x474728=localStorage[p3_0x3293(0x6e)](p3_0x3293(0xf5));if(_0x474728!==null&&!isNaN(_0x474728))fxTaille(Number(_0x474728),![]);}{const p=$(p3_0x3293(0xe4)),haut=()=>$(p3_0x3293(0x11b))[p3_0x3293(0x90)];let y0=null,h0=0x0,h=0x0;p[p3_0x3293(0x109)]=_0x506eb2=>{y0=_0x506eb2[p3_0x3293(0x65)],h0=h=haut(),p[p3_0x3293(0x126)](_0x506eb2[p3_0x3293(0x19d)]),p[p3_0x3293(0x206)][p3_0x3293(0x83)]('tire');},p[p3_0x3293(0x20e)]=_0x24bb0e=>{if(y0!==null&&Math[p3_0x3293(0x21b)](_0x24bb0e[p3_0x3293(0x65)]-y0)>0x2)fxTaille(h=h0+y0-_0x24bb0e[p3_0x3293(0x65)],!![]);},p[p3_0x3293(0x52)]=p['onpointercancel']=()=>{y0=null,p['classList']['remove'](p3_0x3293(0x2e));},p[p3_0x3293(0x45)]=()=>fxTaille(null,!![]),p[p3_0x3293(0x1db)]=_0x5da299=>{const _0x11a95b=_0x5da299['key']===p3_0x3293(0x26)?0x1:_0x5da299[p3_0x3293(0x3c)]===p3_0x3293(0x77)?-0x1:0x0;_0x11a95b&&(_0x5da299['preventDefault'](),fxTaille(Math['max'](haut(),_0x11a95b>0x0?0x1e:0x0)+_0x11a95b*0x14,!![]));},fxRetaille(),addEventListener('resize',fxRetaille);}fxDessine(),fxCurseurs(),setTimeout(()=>fxVignettes()['catch'](()=>{}),0x258);const VERSION=p3_0x3293(0xac),MAJ_URL=p3_0x3293(0x1e2);let maj=null;const majNum=_0x21b817=>String(_0x21b817)[p3_0x3293(0x64)]('.')['map'](_0xc12bd6=>_0xc12bd6[p3_0x3293(0x24)](0x4,'0'))[p3_0x3293(0xb6)]('');async function majVerifie(){try{const _0x4c534f=await fetch(MAJ_URL+p3_0x3293(0x72)+Date[p3_0x3293(0x1c1)](),{'cache':p3_0x3293(0x73)});if(!_0x4c534f['ok'])return;const _0x4b31a3=await _0x4c534f['json']();if(!_0x4b31a3[p3_0x3293(0xc7)]||!_0x4b31a3['fichiers']||majNum(_0x4b31a3['version'])<=majNum(VERSION))return;maj=_0x4b31a3;const _0x3364ee=$(p3_0x3293(0x50));_0x3364ee[p3_0x3293(0x53)]=p3_0x3293(0x12f),_0x3364ee[p3_0x3293(0x2f)]=_0x4b31a3['note']||'',_0x3364ee[p3_0x3293(0x1fd)][p3_0x3293(0x185)]=p3_0x3293(0x215);}catch(_0x5c9a7c){}}async function majInstalle(){if(!maj||fxOccupe||bsEnCours)return;const _0x53eb09=$(p3_0x3293(0x50)),_0x5c984e=maj;maj=null,_0x53eb09['disabled']=!![],_0x53eb09[p3_0x3293(0x53)]='Mise\x20à\x20jour\x20en\x20cours…';const _0x176727=[];try{const _0x162575=decodeURIComponent(location['pathname'])['replace'](/^\/([A-Za-z]:)/,'$1')[p3_0x3293(0x1f2)](/\/[^\/]*$/,''),_0x193041=[];for(const [_0x451ad4,_0x26bd73]of Object['entries'](_0x5c984e[p3_0x3293(0xbc)])){if(!/^(vignettes\/)?[a-z0-9_-]+\.(js|jsx|html|xml|jpg)$/i[p3_0x3293(0x1e3)](_0x451ad4))throw new Error(p3_0x3293(0x117)+_0x451ad4);const _0x147606=await fetch(MAJ_URL+_0x451ad4+p3_0x3293(0x1a2)+_0x5c984e[p3_0x3293(0xc7)],{'cache':p3_0x3293(0x73)});if(!_0x147606['ok'])throw new Error(_0x451ad4+p3_0x3293(0xa2));const _0x115f10=new Uint8Array(await _0x147606[p3_0x3293(0xe0)]()),_0x41f456=Array[p3_0x3293(0x112)](new Uint8Array(await crypto[p3_0x3293(0xc3)]['digest'](p3_0x3293(0x179),_0x115f10)),_0x3eeb7c=>_0x3eeb7c['toString'](0x10)[p3_0x3293(0x24)](0x2,'0'))['join']('');if(_0x41f456!==_0x26bd73)throw new Error(p3_0x3293(0xb7));_0x193041[p3_0x3293(0x20f)]([_0x162575+'/'+_0x451ad4,RF['b64'](_0x115f10),_0x451ad4]);}const _0xa22395=_0x162575+p3_0x3293(0x33);RF[p3_0x3293(0xea)](_0xa22395);for(const [_0x5c46e0,_0xfc53d,_0x4f37c4]of _0x193041){const _0x5e0e61=RF[p3_0x3293(0x2)](_0x5c46e0)?RF[p3_0x3293(0x4b)](_0x5c46e0):null;if(_0x5e0e61&&!_0x4f37c4['includes']('/'))RF[p3_0x3293(0x15f)](_0xa22395+'/'+_0x4f37c4,_0x5e0e61);if(_0x4f37c4['includes']('/'))RF[p3_0x3293(0xea)](_0x162575+p3_0x3293(0x141));_0x176727['push']([_0x5c46e0,_0x5e0e61]),RF[p3_0x3293(0x15f)](_0x5c46e0,_0xfc53d);}await evalES(p3_0x3293(0x1e0)+JSON[p3_0x3293(0x147)](_0x162575+'/host.jsx')+p3_0x3293(0x106)),localStorage[p3_0x3293(0x1a5)](p3_0x3293(0x10d),_0x5c984e[p3_0x3293(0x15a)]||'Panneau\x20à\x20jour.'),location['reload']();}catch(_0x3267b0){_0x176727[p3_0x3293(0x1b2)](([_0x5496e5,_0x18fb2b])=>{try{if(_0x18fb2b)RF[p3_0x3293(0x15f)](_0x5496e5,_0x18fb2b);}catch(_0x1247a5){}}),_0x53eb09[p3_0x3293(0x9b)]=![],_0x53eb09[p3_0x3293(0x53)]='Mise\x20à\x20jour\x20disponible\x20:\x20réessayer',maj=_0x5c984e,bsStatus(p3_0x3293(0x1c7)+_0x3267b0[p3_0x3293(0x14f)],!![]);}}localStorage[p3_0x3293(0x6e)]('red-maj')&&(bsStatus('Mise\x20à\x20jour\x20installée.\x20'+localStorage[p3_0x3293(0x6e)]('red-maj'),![]),localStorage[p3_0x3293(0xd7)](p3_0x3293(0x10d)));setTimeout(majVerifie,0xbb8),setInterval(majVerifie,0x3*0x36ee80);</script>
 </body>
 </html>
